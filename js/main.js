@@ -1,5 +1,5 @@
 /* ================================================================
-   main.js — 3D Portfolio Homepage Logic
+   main.js 3D Portfolio Homepage Logic
    Dominic Saksa
    ================================================================ */
 

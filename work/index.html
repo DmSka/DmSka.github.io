@@ -1,314 +1,472 @@
-<!-- ================================================================ -->
-<!-- work/index.html — Work Experience Page -->
-<!-- Dominic Saksa -->
-<!-- ================================================================ -->
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Dominic Saksa — Work Experience | Portfolio</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Dominic Saksa's work experience in software development and embedded systems.">
+  <title>Work Experience</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-  <meta name="description" content="Computer Engineering portfolio — Work page">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <style>
-    :root{
-      --accent:#EDAE49;
-      --bg-overlay:rgba(6,11,20,0.55);
-      --card-bg:rgba(255,255,255,0.96);
-      --muted:#6b7280;
-      --radius:14px;
-      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    :root {
+      --accent: #EDAE49;
+      --accent-dark: #b77b1d;
+      --text: #0f1724;
+      --muted: #6b7280;
+      --card-bg: rgba(255, 255, 255, 0.96);
+      --page-radius: 14px;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
     }
 
-    *{box-sizing:border-box}
-    body,html{height:100%;margin:0;color:#0f1724}
+    * { box-sizing: border-box; }
 
-    .topbar{
-      background:rgb(255, 255, 255);
-      box-shadow: 0 4px 6px -2px rgba(0,0,0,0.1);
-      position:sticky;top:0;z-index:10;
-      display:flex;justify-content:space-between;align-items:center;
-      width:100%;max-width:1920px;margin:0 auto;padding:12px 24px;
+    html, body {
+      min-height: 100%;
+      margin: 0;
+      color: var(--text);
     }
 
-    .brand{color:#0f1724;font-weight:700;font-size:1.1rem;display:flex;align-items:center;gap:12px}
-    .brand .initial{background:var(--accent);color:white;padding:8px;border-radius:8px}
+    body { background: #f5f6f8; }
 
-    .navlinks{display:flex;gap:18px;align-items:center}
-    .navlinks a{color:#0f1724;text-decoration:none;font-weight:600;background:transparent;padding:8px 12px;border-radius:10px}
-    .navlinks a:hover{background:rgba(0,0,0,0.05)}
-
-    .nav-dropdown{position:relative;display:inline-block}
-    .nav-dropdown-btn{background:var(--accent);color:white;border:none;padding:8px 16px;border-radius:8px;font-weight:600;font-size:15px;cursor:pointer;transition:background 0.2s ease;white-space:nowrap}
-    .nav-dropdown-btn:hover{background:#f9c45a}
-    .nav-dropdown-menu{display:none;position:absolute;top:100%;right:0;min-width:220px;background:white;box-shadow:0 8px 24px rgba(0,0,0,0.15);border-radius:10px;padding:8px 0;z-index:200;border:1px solid rgba(0,0,0,0.08)}
-    .nav-dropdown-menu.show{display:block}
-    .nav-dropdown-menu a{display:block;padding:10px 18px;color:#3A4F41;text-decoration:none;font-weight:600;font-size:14px;transition:background 0.2s ease,color 0.2s ease}
-    .nav-dropdown-menu a:hover{background:#F9DF74;color:black}
-
-    .hero{
-      min-height:50vh;
-      background-image: url('assets/header.png');
-      background-size:cover;
-      background-position:center;
-      position:relative;
-      display:flex;
-      flex-direction:column;
-      justify-content:flex-end;
-      padding:24px;
-      margin-top:0;
-    }
-    .hero::after{
-      content:"";position:absolute;inset:0;background:var(--bg-overlay);z-index:0;
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      max-width: 1920px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      background: #fff;
+      box-shadow: 0 4px 6px -2px rgba(0, 0, 0, 0.1);
     }
 
-    .hero-content{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;width:100%;max-width:1100px;margin:0 auto;color:white;padding-bottom:20px}
-    .headline{font-size:clamp(2rem,5vw,3.5rem);font-weight:700}
-
-    .container{max-width:1400px;margin:32px auto;padding:24px}
-
-    .education-section{
-      display:grid;
-      grid-template-columns:250px 2fr 300px;
-      gap:24px;
-      align-items:start;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--text);
+      font-size: 1.1rem;
+      font-weight: 700;
     }
 
-    .profile-section{
-      display:flex;
-      flex-direction:column;
-      background:var(--card-bg);
-      padding:16px;
-      border-radius:var(--radius);
-      box-shadow:0 6px 20px rgba(2,6,23,0.08);
-      gap:12px;
-      text-align:center;
+    .brand-initial {
+      padding: 8px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
     }
-    .profile-pic{
-      width:120px;
-      height:120px;
-      border-radius:50%;
-      overflow:hidden;
-      margin:0 auto;
-      border:3px solid var(--accent);
+
+    .navlinks {
+      display: flex;
+      align-items: center;
+      gap: 18px;
     }
-    .profile-pic img{width:100%;height:100%;object-fit:cover}
+
+    .navlinks a {
+      padding: 8px 12px;
+      border-radius: 10px;
+      color: var(--text);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .navlinks a:hover { background: rgba(0, 0, 0, 0.05); }
+
+    .nav-dropdown { position: relative; }
+
+    .nav-dropdown-btn {
+      padding: 8px 16px;
+      border: 0;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s ease;
+    }
+
+    .nav-dropdown-btn:hover { background: #f9c45a; }
+
+    .nav-dropdown-menu {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      z-index: 20;
+      display: none;
+      min-width: 220px;
+      padding: 8px 0;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 10px;
+      background: #fff;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    }
+
+    .nav-dropdown-menu.show { display: block; }
+
+    .nav-dropdown-menu a {
+      display: block;
+      padding: 10px 18px;
+      color: #3A4F41;
+      font-size: 14px;
+      transition: background 0.2s ease;
+    }
+
+    .nav-dropdown-menu a:hover {
+      background: #F9DF74;
+      color: #000;
+    }
+
+    .hero {
+      position: relative;
+      display: flex;
+      min-height: 50vh;
+      flex-direction: column;
+      justify-content: flex-end;
+      margin-top: 0;
+      padding: 24px;
+      background: url('assets/header.png') center / cover no-repeat;
+    }
+
+    .hero::after {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background: rgba(6, 11, 20, 0.55);
+      content: "";
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding-bottom: 20px;
+      color: #fff;
+    }
+
+    .headline {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 700;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 32px auto;
+      padding: 24px;
+    }
+
+    .page-layout {
+      display: grid;
+      grid-template-columns: 250px minmax(0, 2fr) 300px;
+      align-items: start;
+      gap: 24px;
+    }
+
+    .profile-section {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 16px;
+      border-radius: var(--page-radius);
+      background: var(--card-bg);
+      box-shadow: 0 6px 20px rgba(2, 6, 23, 0.08);
+      text-align: center;
+    }
+
+    .profile-pic {
+      width: 120px;
+      height: 120px;
+      overflow: hidden;
+      margin: 0 auto;
+      border: 3px solid var(--accent);
+      border-radius: 50%;
+    }
+
+    .profile-pic img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .profile-section h2 {
+      margin: 0;
+      font-size: 1.15rem;
+    }
+
+    .profile-description {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.55;
+      text-align: left;
+    }
+
     .social-links {
       display: flex;
-      justify-content: center;
-      gap: 31px;
-      margin-top: 12px;
       flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 8px;
     }
 
     .social-links a {
       display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--accent);
-      border-radius: 50%;
       width: 40px;
       height: 40px;
-      text-decoration: none;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: var(--accent);
       transition: transform 0.2s ease, background 0.2s ease;
     }
 
-    .social-links a svg {
+    .social-links a:hover {
+      transform: scale(1.12);
+      background: var(--text);
+    }
+
+    .social-links svg {
       width: 20px;
       height: 20px;
-      fill: white;
+      fill: #fff;
     }
 
-    .social-links a:hover {
-      transform: scale(1.2);
-      background: #0f1724;
+    .experience-panel {
+      padding: 24px;
+      border-radius: var(--page-radius);
+      background: var(--card-bg);
+      box-shadow: 0 6px 20px rgba(2, 6, 23, 0.08);
     }
 
-    .edu-card{background:var(--card-bg);padding:24px;border-radius:var(--radius);box-shadow:0 6px 20px rgba(2,6,23,0.08)}
-    .edu-title{font-size:1.2rem;font-weight:700;margin:0 0 12px}
-    .edu-meta{color:var(--muted);margin-bottom:16px}
-    .edu-list{display:flex;flex-direction:column;gap:10px}
-    .edu-item{
-      padding:12px;
-      border-radius:10px;
-      border:1px solid rgba(15,23,36,0.04);
-      transition:
-        background 0.3s ease,
-        transform 0.3s ease,
-        box-shadow 0.3s ease;
-      }
-    .edu-item:hover{
-      background: #f0f0f0;
-      transform: scale(1.01);
-      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-      cursor: pointer;
-    }
-    .edu-item h4{margin:0;font-size:1rem}
-    .edu-item p{margin:6px 0 0;color:var(--muted);font-size:0.95rem}
-
-    .msu-photo{width:100%;height:100%;border-radius:var(--radius);overflow:hidden;box-shadow:0 8px 30px rgba(2,6,23,0.12)}
-    .msu-photo img{width:100%;height:100%;object-fit:cover;display:block}
-
-    .chip{display:inline-block;background:#f3f4f6;padding:6px 10px;border-radius:999px;font-weight:600}
-    .chip:hover{
-        background: #fcd285;
-        transform: scale(1.05);
-        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-      }
-
-    @media (max-width:1100px){
-      .education-section{grid-template-columns:1fr;}
-      .hero-content{flex-direction:column;align-items:flex-start;margin-top:20px}
-      .navlinks .nav-plain{display:none}
+    .section-title {
+      margin: 0 0 18px;
+      font-size: 1.2rem;
+      font-weight: 700;
     }
 
-    .project-block {
-    display: flex;
-    gap: 16px;
-    background: rgba(243,244,246,0.6);
-    padding: 12px 16px;
-    border-radius: 10px;
-    margin-top: 12px;
-    align-items: flex-start;
+    .experience-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
     }
 
-    .project-block img.project-img {
-    width: 300px;
-    height: 300px;
-    object-fit: cover;
-    border-radius: 8px;
+    .experience-item {
+      padding: 16px;
+      border: 1px solid rgba(15, 23, 36, 0.07);
+      border-radius: 12px;
+      transition: background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
     }
 
-    .project-content h5 {
-    margin: 0 0 6px;
-    font-size: 1rem;
-    font-weight: 600;
+    .experience-item:hover {
+      transform: translateY(-2px);
+      background: #fffdf9;
+      box-shadow: 0 5px 16px rgba(0, 0, 0, 0.08);
     }
 
-    .project-content p {
-    margin: 0;
-    font-size: 0.95rem;
-    color: var(--muted);
+    .experience-heading {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      margin-bottom: 14px;
     }
 
-    @media (max-width:700px){
-    .project-block {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-    .project-block img.project-img {
-        width: 100%;
-        height: auto;
-    }
-    }
-    .project-link {
-      display: inline-block;
-      margin: 16px auto 0;
-      padding: 8px 16px;
+    .company-icon {
+      display: flex;
+      width: 46px;
+      height: 46px;
+      flex: 0 0 46px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
       background: var(--accent);
-      color: white;
+      color: #fff;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .experience-title {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .experience-title h3 {
+      margin: 0;
+      color: #172033;
+      font-size: 1.12rem;
+      font-weight: 700;
+    }
+
+    .experience-title .job-title {
+      color: var(--accent-dark);
+      font-size: 0.9rem;
       font-weight: 600;
-      text-decoration: none;
+      line-height: 1.35;
+    }
+
+    .experience-date {
+      display: flex;
+      flex: 0 0 auto;
+      flex-direction: column;
+      align-items: center;
+      margin-left: auto;
+      padding: 7px 11px;
       border-radius: 8px;
-      transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+      background: #f7f5f0;
     }
 
-    .project-link:hover {
-      background: #f9c45a;
-      transform: scale(1.05);
-      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    .experience-date span {
+      color: #777;
+      font-size: 0.63rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
     }
 
+    .experience-date strong {
+      color: #172033;
+      font-size: 0.95rem;
+    }
 
-    .project-link-container {
+    .experience-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 0 0 12px;
+    }
+
+    .chip {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: #f3f4f6;
+      color: #374151;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .experience-description {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.93rem;
+      line-height: 1.6;
+    }
+
+    .experience-description + .experience-description {
+      margin-top: 10px;
+    }
+
+    .work-photo {
+      width: 100%;
+      height: 100%;
+      min-height: 400px;
+      overflow: hidden;
+      border-radius: var(--page-radius);
+      box-shadow: 0 8px 30px rgba(2, 6, 23, 0.12);
+    }
+
+    .work-photo img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    footer {
+      padding: 28px 12px;
+      color: var(--muted);
+      font-size: 0.95rem;
       text-align: center;
     }
 
-    @keyframes slideIn {
-      0% {
-        opacity: 0;
-        transform: translateY(30px);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .fade-slide-in {
-      animation: slideIn 0.8s ease-out forwards;
+    footer p {
+      margin: 8px 0 0;
+      font-size: 14px;
     }
 
     @keyframes slideInLeft {
-            0% {
-        opacity: 0;
-        transform: translateX(-80px);
-      }
-      100% {
-        opacity: 1;
-        transform: translateX(0);
-      }
+      from { opacity: 0; transform: translateX(-35px); }
+      to { opacity: 1; transform: translateX(0); }
     }
-    .fade-slide-in-left {
-      animation: slideInLeft 0.8s ease-out forwards;
+
+    @keyframes slideInUp {
+      from { opacity: 0; transform: translateY(25px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     @keyframes slideInRight {
-            0% {
-        opacity: 0;
-        transform: translateX(80px);
+      from { opacity: 0; transform: translateX(35px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .fade-left { animation: slideInLeft 0.7s ease-out both; }
+    .fade-up { animation: slideInUp 0.7s ease-out 0.15s both; }
+    .fade-right { animation: slideInRight 0.7s ease-out 0.25s both; }
+
+    @media (max-width: 1100px) {
+      .page-layout { grid-template-columns: 1fr; }
+      .profile-section { max-width: none; }
+      .work-photo { min-height: 320px; max-height: 480px; }
+      .hero-content { align-items: flex-start; }
+      .navlinks .nav-plain { display: none; }
+    }
+
+    @media (max-width: 700px) {
+      .topbar { padding: 10px 14px; }
+      .brand { gap: 8px; font-size: 0.95rem; }
+      .brand-initial { padding: 6px; font-size: 0.85rem; }
+      .navlinks { gap: 8px; }
+      .nav-dropdown-btn { padding: 7px 11px; font-size: 13px; }
+      .nav-dropdown-menu { min-width: 190px; }
+      .container { margin: 18px auto; padding: 14px; }
+      .experience-panel { padding: 17px; }
+      .experience-item { padding: 13px; }
+    }
+
+    @media (max-width: 480px) {
+      .experience-heading { flex-wrap: wrap; }
+      .experience-date { margin-left: 59px; }
+      .experience-title h3 { font-size: 1.03rem; }
+      .experience-title .job-title { font-size: 0.84rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
       }
-      100% {
-        opacity: 1;
-        transform: translateX(0);
-      }
     }
-    .fade-slide-in-right {
-      animation: slideInRight 0.8s ease-out forwards;
-    }
-
-
-    @keyframes slideInBelow {
-            0% {
-        opacity: 0;
-        transform: translateY(80px);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-    .fade-slide-in-below {
-      opacity: 0;
-      animation-fill-mode: forwards;
-    }
-
-    .fade-slide-in-below { animation: slideInBelow 0.8s ease-out both; animation-delay: 0.2s; }
-
-    @media (max-width:768px){
-      .topbar{padding:10px 14px}
-      .brand{font-size:0.95rem}
-      .brand .initial{padding:6px;font-size:0.85rem}
-      .navlinks{gap:10px}
-      .navlinks a{font-size:13px;padding:6px 8px}
-      .nav-dropdown-btn{padding:6px 12px;font-size:13px}
-      .nav-dropdown-menu{min-width:180px;right:0}
-    }
-
   </style>
 </head>
-<body>
 
+<body>
   <header>
     <div class="topbar">
       <div class="brand" aria-label="Site owner">
-        <div class="initial">DS</div>
+        <div class="brand-initial">DS</div>
         <div>Dominic Saksa</div>
       </div>
+
       <nav class="navlinks" aria-label="Top navigation">
         <div class="nav-dropdown">
-          <button class="nav-dropdown-btn" id="navDropdownBtn" aria-haspopup="true" aria-expanded="false">Explore &#9662;</button>
+          <button class="nav-dropdown-btn" id="navDropdownBtn"
+                  aria-haspopup="true" aria-expanded="false"
+                  aria-controls="navDropdownMenu">
+            Explore &#9662;
+          </button>
           <div class="nav-dropdown-menu" id="navDropdownMenu" role="menu">
             <a href="../education/index.html" role="menuitem">Education</a>
             <a href="../work/index.html" role="menuitem">Work Experience</a>
@@ -324,108 +482,170 @@
     </div>
   </header>
 
-  <section class="hero" role="banner">
-    <div class="hero-content ">
-      <div>
-        <div class="headline">Work Experience</div>
-      </div>
+  <section class="hero" aria-label="Work experience page banner">
+    <div class="hero-content">
+      <div class="headline">Work Experience</div>
     </div>
   </section>
 
-  <main class="container" role="main">
-    <section class="education-section" aria-labelledby="education-heading">
-      <div class="profile-section fade-slide-in-left">
-        <div class="profile-pic"><img src="assets/dom.JPG" alt="Dominic Saksa"></div>
-        <h3>Dominic Saksa</h3>
-        <p style="font-size: 15px; text-align: left;">Computer Engineering student pursuing a career in software engineering and embedded systems with experience in embedded programming, independent PCB design, and team-based application development.</p>
+  <main class="container">
+    <section class="page-layout" aria-labelledby="experience-heading">
+      <aside class="profile-section fade-left">
+        <div class="profile-pic">
+          <img src="assets/dom.JPG" alt="Dominic Saksa">
+        </div>
+        <h2>Dominic Saksa</h2>
+        <p style="font-size: 15px; text-align: left;">Computer Engineering student pursuing a career in software engineering and embedded systems with experience in embedded programming, software design and development, and team-based application development.</p>
         <div class="social-links">
-          <a href="https://www.linkedin.com/in/dominic-saksa-895165298/" target="_blank" aria-label="LinkedIn">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" width="24" height="24" fill="currentColor">
+          <a href="https://www.linkedin.com/in/dominic-saksa-895165298/"
+             target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" aria-hidden="true">
               <path d="M100.28 448H7.4V148.9h92.88zm-46.44-340.7a53.64 53.64 0 1 1 53.64-53.6 53.64 53.64 0 0 1-53.64 53.6zM447.9 448h-92.68V302.4c0-34.7-12.44-58.3-43.6-58.3-23.8 0-38 16-44.3 31.4-2.3 5.5-2.8 13.2-2.8 20.9V448h-92.7s1.2-261 0-288h92.7v40.8c-.2.3-.5.7-.7 1h.7v-1c12.3-19 34.3-46.1 83.3-46.1 60.8 0 106.5 39.7 106.5 125V448z"/>
             </svg>
           </a>
-
-          <a href="https://github.com/DmSka" target="_blank" aria-label="GitHub">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512" width="24" height="24" fill="currentColor">
+          <a href="https://github.com/DmSka"
+             target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512" aria-hidden="true">
               <path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3 0-5.2-1.6-5.2-3.6 0-2 2.3-3.6 5.2-3.6 2.9 0 5.2 1.6 5.2 3.6zm-32.1-6.3c-.7 1.6-2.8 2.1-4.6 1.1-1.9-1-2.8-2.8-2.1-4.4.7-1.6 2.8-2.1 4.6-1.1 1.9 1 2.8 2.8 2.1 4.4zm44.2-1.1c-1.9.7-4-.4-4.7-2.5-.7-2.1.3-4.5 2.2-5.2 1.9-.7 4 .4 4.7 2.5.7 2.1-.3 4.5-2.2 5.2zm16.2-12.2c-1.6 1.2-3.9.6-5.1-1.2-1.2-1.8-.6-4.1 1-5.3 1.6-1.2 3.9-.6 5.1 1.2 1.3 1.8.6 4.1-1 5.3zM248 8C111 8 0 119 0 256c0 110.6 71.5 204.4 170.7 237.5 12.5 2.3 17.1-5.4 17.1-12v-42.6c-69.4 15.1-83.9-33.5-83.9-33.5-11.3-28.7-27.6-36.3-27.6-36.3-22.6-15.5 1.7-15.2 1.7-15.2 25 1.8 38.1 25.7 38.1 25.7 22.2 38 58.3 27 72.5 20.7 2.3-16.1 8.7-27 15.8-33.2-55.3-6.3-113.3-27.6-113.3-122.8 0-27.1 9.7-49.2 25.6-66.5-2.6-6.3-11.1-31.8 2.4-66.3 0 0 21-6.7 68.7 25.5 19.9-5.5 41.3-8.2 62.6-8.3 21.3.1 42.7 2.8 62.6 8.3 47.7-32.3 68.6-25.5 68.6-25.5 13.5 34.5 5 60 2.4 66.3 16 17.3 25.6 39.4 25.6 66.5 0 95.4-58.1 116.4-113.6 122.6 8.9 7.7 16.9 23 16.9 46.4v68.8c0 6.6 4.5 14.3 17.2 11.9C424.5 460.4 496 366.6 496 256 496 119 385 8 248 8z"/>
             </svg>
           </a>
         </div>
-      </div>
-
-      <div class="edu-card fade-slide-in-below">
-        <h2 id="education-heading" class="edu-title">Work Experience</h2>
-
-        <div class="edu-list">
-            <article class="edu-item" aria-labelledby="msu-degree">
-                <h4 id="msu-degree">Xiomas | Embedded Systems Intern — July 2026 - August 2026</h4>
-                <p style="margin-top:8px"><span class="chip">Embedded Systems</span></p>
-                <p style="margin-top:8px"><span class="chip">C++ Drivers</span></p>
-                <p style="margin-top:8px">Designed and implemented C++ drivers for a thermal imaging camera, integrating UVC video streaming and serial communication for camera control and data acquisition.
-                <br>
-                <br>
-                Developed and debugged low-level communication interfaces between the camera and host system.
-                <br>
-                <br>
-                Translated device protocols into interfaceable controls.
-                <br>
-                <br>
-                Integrated and tested the camera subsystem within the broader imaging pipeline, troubleshooting hardware/software communication issues and validating reliable operation.
-                </p>
-            </article>
-
-            <article class="edu-item" aria-labelledby="msu-degree">
-                <h4 id="msu-degree">Bloxide | Context Engineering Intern — May 2026 - August 2026</h4>
-                <p style="margin-top:8px"><span class="chip">AI Agent Evaluation</span></p>
-                <p style="margin-top:8px">Evaluated and benchmarked AI agent stacks (Kimi K2P6/K2P7, OpenClaw, OpenCode, Hermes) across speed, accuracy, oversight, and task completion to select the optimal internal development stack.</p>
-                <br>
-                <p style="margin-top:8px">Deployed Hermes Agent on a remote Linux server via Tailscale mesh VPN with Fireworks AI inference, and built a four-stage Rust CLI pipeline generating daily DFM/DFA content from IPC-2221/2222 sources with JSONL audit traceability via scheduled cron jobs.</p>
-                <br>
-                <p style="margin-top:8px">Designed a battery-powered smart plant watering system using a Beagle Connect Zepto (TI MSPM0) with a custom PCB power board in KiCad, Rust embedded state machine, and WiFi/BLE telemetry.</p>
-            </article>
-
-            <article class="edu-item" aria-labelledby="msu-degree">
-                <h4 id="msu-degree">BI Worldwide | Junior Developer — June 2025 - June 2026</h4>
-                <p style="margin-top:8px"><span class="chip">Responsive HTML Email</span></p>
-                <p style="margin-top:8px">Developed responsive HTML email campaigns for Metro Detroit automotive dealerships, converting PDF templates into StrongMail-ready packages for employee incentive communications.</p>
-                <br>
-                <p style="margin-top:8px">Applied responsive design across major email clients and collaborated with account teams to align with brand guidelines.</p>
-            </article>
-
-        </div>
-      </div>
-
-      <aside class="msu-photo fade-slide-in-right" aria-label="Work photo">
-        <img src="assets/SideView.jpg" alt="Work experience">
       </aside>
 
+      <section class="experience-panel fade-up" aria-labelledby="experience-heading">
+        <h1 class="section-title" id="experience-heading">Work Experience</h1>
+
+        <div class="experience-list">
+          <article class="experience-item" aria-labelledby="xiomas-role">
+            <header class="experience-heading">
+              <div class="company-icon" aria-hidden="true">X</div>
+              <div class="experience-title">
+                <h3>Xiomas</h3>
+                <span class="job-title" id="xiomas-role">Embedded Systems Intern</span>
+              </div>
+              <div class="experience-date" aria-label="July through August 2026">
+                <span>JUL - AUG</span>
+                <strong>2026</strong>
+              </div>
+            </header>
+
+            <div class="experience-tags">
+              <span class="chip">Embedded Systems</span>
+              <span class="chip">C++ Drivers</span>
+            </div>
+
+            <p class="experience-description">
+              Designed and implemented C++ drivers for a thermal imaging camera, integrating UVC video streaming and serial communication for camera control and data acquisition.
+            </p>
+            <p class="experience-description">
+              Developed and debugged low-level communication interfaces between the camera and host system.
+            </p>
+            <p class="experience-description">
+              Translated device protocols into interfaceable controls.
+            </p>
+            <p class="experience-description">
+              Integrated and tested the camera subsystem within the broader imaging pipeline, troubleshooting hardware/software communication issues and validating reliable operation.
+            </p>
+          </article>
+
+          <article class="experience-item" aria-labelledby="bloxide-role">
+            <header class="experience-heading">
+              <div class="company-icon" aria-hidden="true">B</div>
+              <div class="experience-title">
+                <h3>Bloxide</h3>
+                <span class="job-title" id="bloxide-role">Context Engineering Intern</span>
+              </div>
+              <div class="experience-date" aria-label="May through August 2026">
+                <span>MAY - AUG</span>
+                <strong>2026</strong>
+              </div>
+            </header>
+
+            <div class="experience-tags">
+              <span class="chip">AI Agent Evaluation</span>
+            </div>
+
+            <p class="experience-description">
+              Evaluated and benchmarked AI agent stacks (Kimi K2P6/K2P7, OpenClaw, OpenCode, Hermes) across speed, accuracy, oversight, and task completion to select the optimal internal development stack.
+            </p>
+            <p class="experience-description">
+              Deployed Hermes Agent on a remote Linux server via Tailscale mesh VPN with Fireworks AI inference, and built a four-stage Rust CLI pipeline generating daily DFM/DFA content from IPC-2221/2222 sources with JSONL audit traceability via scheduled cron jobs.
+            </p>
+            <p class="experience-description">
+              Designed a battery-powered smart plant watering system using a Beagle Connect Zepto (TI MSPM0) with a custom PCB power board in KiCad, Rust embedded state machine, and WiFi/BLE telemetry.
+            </p>
+          </article>
+
+          <article class="experience-item" aria-labelledby="bi-role">
+            <header class="experience-heading">
+              <div class="company-icon" aria-hidden="true">BI</div>
+              <div class="experience-title">
+                <h3>BI Worldwide</h3>
+                <span class="job-title" id="bi-role">Junior Developer</span>
+              </div>
+              <div class="experience-date" aria-label="June 2025 through June 2026">
+                <span>JUN - JUN</span>
+                <strong>2025–2026</strong>
+              </div>
+            </header>
+
+            <div class="experience-tags">
+              <span class="chip">Responsive HTML Email</span>
+            </div>
+
+            <p class="experience-description">
+              Developed responsive HTML email campaigns for Metro Detroit automotive dealerships, converting PDF templates into StrongMail-ready packages for employee incentive communications.
+            </p>
+            <p class="experience-description">
+              Applied responsive design across major email clients and collaborated with account teams to align with brand guidelines.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <aside class="work-photo fade-right" aria-label="Work experience photo">
+        <img src="assets/SideView.jpg" alt="Work experience">
+      </aside>
     </section>
   </main>
 
-  <footer style="text-align:center;padding:28px 12px;color:var(--muted);font-size:0.95rem">
-    Dominic Saksa — Computer Engineering Student
-    <p style="font-size: 14px;">domsaksa5@gmail.com</p>
+  <footer>
+    Dominic Saksa, Computer Engineering Student, Michigan State University
+    <p>domsaksa5@gmail.com</p>
   </footer>
 
   <script>
-    (function() {
-      var btn = document.getElementById('navDropdownBtn');
-      var menu = document.getElementById('navDropdownMenu');
-      if (!btn || !menu) return;
-      btn.addEventListener('click', function(e) {
-        e.stopPropagation();
-        menu.classList.toggle('show');
+    (() => {
+      const button = document.getElementById('navDropdownBtn');
+      const menu = document.getElementById('navDropdownMenu');
+
+      if (!button || !menu) return;
+
+      const closeMenu = () => {
+        menu.classList.remove('show');
+        button.setAttribute('aria-expanded', 'false');
+      };
+
+      button.addEventListener('click', (event) => {
+        event.stopPropagation();
+        const isOpen = menu.classList.toggle('show');
+        button.setAttribute('aria-expanded', String(isOpen));
       });
-      document.addEventListener('click', function(e) {
-        if (!menu.contains(e.target) && e.target !== btn) {
-          menu.classList.remove('show');
+
+      document.addEventListener('click', (event) => {
+        if (!menu.contains(event.target) && event.target !== button) {
+          closeMenu();
         }
       });
-      menu.querySelectorAll('a').forEach(function(link) {
-        link.addEventListener('click', function() { menu.classList.remove('show'); });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') closeMenu();
+      });
+
+      menu.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', closeMenu);
       });
     })();
   </script>
-
 </body>
 </html>

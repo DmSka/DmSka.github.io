@@ -1,333 +1,824 @@
-<!-- ================================================================ -->
-<!-- education/index.html — Education Page -->
-<!-- Dominic Saksa -->
-<!-- ================================================================ -->
+
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Dominic Saksa — Education | Portfolio</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Education</title>
+  <meta name="description" content="Dominic Saksa's education, academic projects, and university experience.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-  <meta name="description" content="Computer Engineering portfolio — education page">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
   <style>
-    :root{
-      --accent:#EDAE49;
-      --bg-overlay:rgba(6,11,20,0.55);
-      --card-bg:rgba(255,255,255,0.96);
-      --muted:#6b7280;
-      --radius:14px;
-      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    :root {
+      --accent: #EDAE49;
+      --accent-hover: #f9c45a;
+      --text: #0f1724;
+      --muted: #6b7280;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: rgba(15, 23, 36, 0.09);
+      --radius: 14px;
+      --shadow: 0 6px 20px rgba(2, 6, 23, 0.08);
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
     }
 
-    *{box-sizing:border-box}
-    body,html{height:100%;margin:0;color:#0f1724}
-
-    .topbar{
-      background:rgb(255, 255, 255);
-      box-shadow: 0 4px 6px -2px rgba(0,0,0,0.1);
-      position:sticky;top:0;z-index:10;
-      display:flex;justify-content:space-between;align-items:center;
-      width:100%;max-width:1920px;margin:0 auto;padding:12px 24px;
+    * {
+      box-sizing: border-box;
     }
 
-    .brand{color:#0f1724;font-weight:700;font-size:1.1rem;display:flex;align-items:center;gap:12px}
-    .brand .initial{background:var(--accent);color:white;padding:8px;border-radius:8px}
-
-    .navlinks{display:flex;gap:18px;align-items:center}
-    .navlinks a{color:#0f1724;text-decoration:none;font-weight:600;background:transparent;padding:8px 12px;border-radius:10px}
-    .navlinks a:hover{background:rgba(0,0,0,0.05)}
-
-    .nav-dropdown{position:relative;display:inline-block}
-    .nav-dropdown-btn{
-      background:var(--accent);color:white;border:none;
-      padding:8px 16px;border-radius:8px;font-weight:600;font-size:15px;
-      cursor:pointer;transition:background 0.2s ease;white-space:nowrap;
+    html {
+      scroll-behavior: smooth;
     }
-    .nav-dropdown-btn:hover{background:#f9c45a}
-    .nav-dropdown-menu{
-      display:none;position:absolute;top:100%;right:0;min-width:220px;
-      background:white;box-shadow:0 8px 24px rgba(0,0,0,0.15);
-      border-radius:10px;padding:8px 0;z-index:200;border:1px solid rgba(0,0,0,0.08);
-    }
-    .nav-dropdown-menu.show{display:block}
-    .nav-dropdown-menu a{
-      display:block;padding:10px 18px;color:#3A4F41;text-decoration:none;
-      font-weight:600;font-size:14px;transition:background 0.2s ease,color 0.2s ease;
-    }
-    .nav-dropdown-menu a:hover{background:#F9DF74;color:black}
 
-    .hero{
-      min-height:50vh;
+    body {
+      margin: 0;
+      min-height: 100%;
+      color: var(--text);
+      background: #f5f6f8;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    /* Navigation */
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      max-width: 1920px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      background: white;
+      box-shadow: 0 4px 6px -2px rgba(0, 0, 0, 0.1);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .brand-initial {
+      padding: 8px;
+      color: white;
+      background: var(--accent);
+      border-radius: 8px;
+    }
+
+    .navlinks {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .navlinks a {
+      padding: 8px 12px;
+      color: var(--text);
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 10px;
+    }
+
+    .navlinks a:hover {
+      background: rgba(0, 0, 0, 0.05);
+    }
+
+    .nav-dropdown {
+      position: relative;
+    }
+
+    .nav-dropdown-btn {
+      padding: 8px 16px;
+      color: white;
+      background: var(--accent);
+      border: none;
+      border-radius: 8px;
+      font: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .nav-dropdown-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .nav-dropdown-menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      display: none;
+      min-width: 220px;
+      padding: 8px 0;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    }
+
+    .nav-dropdown-menu.show {
+      display: block;
+    }
+
+    .nav-dropdown-menu a {
+      display: block;
+      padding: 10px 18px;
+      color: #3A4F41;
+      font-size: 14px;
+    }
+
+    .nav-dropdown-menu a:hover {
+      color: black;
+      background: #F9DF74;
+    }
+
+    /* Hero */
+
+    .hero {
+      position: relative;
+      display: flex;
+      min-height: 50vh;
+      align-items: flex-end;
+      padding: 24px;
       background-image: url('assets/campus-plan-HERO.jpg');
-      background-size:cover;
-      background-position:center;
-      position:relative;
-      display:flex;
-      flex-direction:column;
-      justify-content:flex-end;
-      padding:24px;
-      margin-top:0;
-    }
-    .hero::after{
-      content:"";position:absolute;inset:0;background:var(--bg-overlay);z-index:0;
+      background-position: center;
+      background-size: cover;
     }
 
-    .hero-content{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;width:100%;max-width:1100px;margin:0 auto;color:white;padding-bottom:20px}
-    .headline{font-size:clamp(2rem,5vw,3.5rem);font-weight:700}
-
-    .container{max-width:1400px;margin:32px auto;padding:24px}
-
-    .education-section{
-      display:grid;
-      grid-template-columns:250px 2fr 300px;
-      gap:24px;
-      align-items:start;
+    .hero::after {
+      position: absolute;
+      inset: 0;
+      content: "";
+      background: rgba(6, 11, 20, 0.55);
     }
 
-    .profile-section{
-      display:flex;
-      flex-direction:column;
-      background:var(--card-bg);
-      padding:16px;
-      border-radius:var(--radius);
-      box-shadow:0 6px 20px rgba(2,6,23,0.08);
-      gap:12px;
-      text-align:center;
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding-bottom: 20px;
+      color: white;
     }
-    .profile-pic{
-      width:120px;
-      height:120px;
-      border-radius:50%;
-      overflow:hidden;
-      margin:0 auto;
-      border:3px solid var(--accent);
+
+    .headline {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 700;
     }
-    .profile-pic img{width:100%;height:100%;object-fit:cover}
+
+    .hero-subtitle {
+      margin-top: 8px;
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 1rem;
+    }
+
+    /* Main layout */
+
+    .container {
+      max-width: 1400px;
+      margin: 32px auto;
+      padding: 24px;
+    }
+
+    .education-layout {
+      display: grid;
+      grid-template-columns: 250px minmax(0, 1fr) 300px;
+      align-items: start;
+      gap: 24px;
+    }
+
+    .profile-section,
+    .content-card,
+    .campus-photo {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    /* Profile */
+
+    .profile-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: 20px 16px;
+      text-align: center;
+    }
+
+    .profile-pic {
+      width: 120px;
+      height: 120px;
+      overflow: hidden;
+      border: 3px solid var(--accent);
+      border-radius: 50%;
+    }
+
+    .profile-pic img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .profile-section h2 {
+      margin: 4px 0 0;
+      font-size: 1.2rem;
+    }
+
+    .profile-description {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.65;
+      text-align: left;
+      color: #374151;
+    }
+
     .social-links {
       display: flex;
       justify-content: center;
-      gap: 31px;
-      margin-top: 12px;
-      flex-wrap: wrap;
+      gap: 20px;
+      margin-top: 10px;
     }
 
     .social-links a {
-      display: inline-flex;
+      display: flex;
+      width: 40px;
+      height: 40px;
       align-items: center;
       justify-content: center;
       background: var(--accent);
       border-radius: 50%;
-      width: 40px;
-      height: 40px;
-      text-decoration: none;
       transition: transform 0.2s ease, background 0.2s ease;
     }
 
-    .social-links a svg {
+    .social-links a:hover {
+      transform: scale(1.1);
+      background: var(--text);
+    }
+
+    .social-links svg {
       width: 20px;
       height: 20px;
       fill: white;
     }
 
-    .social-links a:hover {
-      transform: scale(1.2);
-      background: #0f1724;
+    /* Content cards */
+
+    .content-column {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      min-width: 0;
     }
 
-    .edu-card{background:var(--card-bg);padding:24px;border-radius:var(--radius);box-shadow:0 6px 20px rgba(2,6,23,0.08)}
-    .edu-title{font-size:1.2rem;font-weight:700;margin:0 0 12px}
-    .edu-meta{color:var(--muted);margin-bottom:16px}
-    .edu-list{display:flex;flex-direction:column;gap:10px}
-    .edu-item{
-      padding:12px;
-      border-radius:10px;
-      border:1px solid rgba(15,23,36,0.04);
-      transition:
-        background 0.3s ease,
-        transform 0.3s ease,
-        box-shadow 0.3s ease;
-      }
-    .edu-item:hover{
-      background: #f0f0f0;
-      transform: scale(1.01);
-      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-      cursor: pointer;
-    }
-    .edu-item h4{margin:0;font-size:1rem}
-    .edu-item p{margin:6px 0 0;color:var(--muted);font-size:0.95rem}
-
-    .msu-photo{width:100%;height:100%;border-radius:var(--radius);overflow:hidden;box-shadow:0 8px 30px rgba(2,6,23,0.12)}
-    .msu-photo img{width:100%;height:100%;object-fit:cover;display:block}
-
-    .chip{display:inline-block;background:#f3f4f6;padding:6px 10px;border-radius:999px;font-weight:600}
-    .chip:hover{
-        background: #fcd285;
-        transform: scale(1.05);
-        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-      }
-
-    @media (max-width:1100px){
-      .education-section{grid-template-columns:1fr;}
-      .hero-content{flex-direction:column;align-items:flex-start;margin-top:20px}
-      .navlinks .nav-plain{display:none}
+    .content-card {
+      padding: 24px;
     }
 
-    .project-block {
-    display: flex;
-    gap: 16px;
-    background: rgba(243,244,246,0.6);
-    padding: 12px 16px;
-    border-radius: 10px;
-    margin-top: 12px;
-    align-items: flex-start;
+    .section-heading {
+      margin: 0 0 18px;
+      font-size: 1.3rem;
+      font-weight: 700;
     }
 
-    .project-block img.project-img {
-    width: 300px;
-    height: 300px;
-    object-fit: cover;
-    border-radius: 8px;
+    .section-description {
+      margin: -8px 0 18px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.6;
     }
 
-    .project-content h5 {
-    margin: 0 0 6px;
-    font-size: 1rem;
-    font-weight: 600;
+    /* University header */
+
+    .university-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .university-monogram {
+      display: flex;
+      width: 58px;
+      height: 58px;
+      flex-shrink: 0;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      background: #18453B;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .university-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .university-info h3 {
+      margin: 0 0 5px;
+      font-size: 1.05rem;
+    }
+
+    .degree-title {
+      color: #B17A20;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .university-location {
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 0.83rem;
+    }
+
+    .university-dates {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .university-dates strong {
+      display: block;
+      font-size: 0.95rem;
+    }
+
+    .university-dates span {
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    .education-divider {
+      height: 1px;
+      margin: 18px 0;
+      background: var(--border);
+    }
+
+    /* Degree details */
+
+    .degree-details {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: start;
+      gap: 16px;
+    }
+
+    .degree-details h4 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+    }
+
+    .degree-details p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.65;
+    }
+
+    .gpa-chip {
+      padding: 8px 12px;
+      color: var(--text);
+      background: #fff1d6;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+
+    /* Study abroad */
+
+    .study-abroad {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .study-abroad img {
+      width: 112px;
+      height: 112px;
+      flex-shrink: 0;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .study-abroad h3 {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+    }
+
+    .study-abroad .program {
+      margin-bottom: 7px;
+      color: #B17A20;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .study-abroad p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.85rem;
+      line-height: 1.5;
+    }
+
+    /* Academic projects */
+
+    .project-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .project-card {
+      display: flex;
+      gap: 16px;
+      padding: 14px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.08);
+    }
+
+    .project-image {
+      width: 145px;
+      min-height: 125px;
+      flex-shrink: 0;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .project-content {
+      min-width: 0;
+    }
+
+    .project-content h3 {
+      margin: 2px 0 8px;
+      font-size: 1rem;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .project-tag {
+      padding: 4px 8px;
+      color: #374151;
+      background: #e5e7eb;
+      border-radius: 5px;
+      font-size: 0.72rem;
+      font-weight: 600;
     }
 
     .project-content p {
-    margin: 0;
-    font-size: 0.95rem;
-    color: var(--muted);
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.86rem;
+      line-height: 1.6;
     }
 
-    @media (max-width:700px){
-    .project-block {
-        flex-direction: column;
-        align-items: flex-start;
+    /* Leadership */
+
+    .leadership-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
     }
-    .project-block img.project-img {
-        width: 100%;
-        height: auto;
+
+    .leadership-item {
+      padding-left: 14px;
+      border-left: 3px solid var(--accent);
     }
+
+    .leadership-item h3 {
+      margin: 0 0 4px;
+      font-size: 0.95rem;
     }
-    .project-link {
-      display: inline-block;
-      margin: 16px auto 0;
-      padding: 8px 16px;
-      background: var(--accent);
-      color: white;
+
+    .leadership-item p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.86rem;
+      line-height: 1.55;
+    }
+
+    /* Campus photo */
+
+    .campus-photo {
+      overflow: hidden;
+    }
+
+    .campus-photo img {
+      display: block;
+      width: 100%;
+      height: 480px;
+      object-fit: cover;
+    }
+
+    -group {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      min-width: 0;
+    }
+
+    /* Coursework */
+
+    .coursework-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .coursework-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .coursework-heading {
+      margin: 0 0 4px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--accent);
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .course-card {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      padding: 13px 14px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .course-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    .course-title {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 650;
+      line-height: 1.45;
+    }
+
+    .course-status {
+      padding: 3px 7px;
+      color: #9a681d;
+      background: #fff1d6;
+      border-radius: 5px;
+      font-size: 0.65rem;
       font-weight: 600;
-      text-decoration: none;
-      border-radius: 8px;
-      transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+      white-space: nowrap;
     }
 
-    .project-link:hover {
-      background: #f9c45a;
-      transform: scale(1.05);
-      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    .subchips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .subchip {
+      padding: 4px 8px;
+      color: #596273;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      font-size: 0.7rem;
+      font-weight: 500;
+      line-height: 1.4;
+    }
+
+    @media (max-width: 850px) {
+      .coursework-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
     }
 
 
-    .project-link-container {
+    /* Footer */
+
+    footer {
+      padding: 28px 12px;
+      color: var(--muted);
+      font-size: 0.9rem;
       text-align: center;
     }
 
-    @keyframes slideIn {
-      0% {
+    footer p {
+      margin: 8px 0 0;
+      font-size: 0.85rem;
+    }
+
+    /* Animations */
+
+    @keyframes fadeUp {
+      from {
         opacity: 0;
-        transform: translateY(30px);
+        transform: translateY(18px);
       }
-      100% {
+      to {
         opacity: 1;
         transform: translateY(0);
       }
     }
 
-    .fade-slide-in {
-      animation: slideIn 0.8s ease-out forwards;
+    .fade-in {
+      animation: fadeUp 0.65s ease both;
     }
 
-    @keyframes slideInLeft {
-            0% {
-        opacity: 0;
-        transform: translateX(-80px);
-      }
-      100% {
-        opacity: 1;
-        transform: translateX(0);
-      }
-    }
-    .fade-slide-in-left {
-      animation: slideInLeft 0.8s ease-out forwards;
+    .delay-1 {
+      animation-delay: 0.1s;
     }
 
-    @keyframes slideInRight {
-            0% {
-        opacity: 0;
-        transform: translateX(80px);
-      }
-      100% {
-        opacity: 1;
-        transform: translateX(0);
+    .delay-2 {
+      animation-delay: 0.2s;
+    }
+
+    .delay-3 {
+      animation-delay: 0.3s;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
       }
     }
-    .fade-slide-in-right {
-      animation: slideInRight 0.8s ease-out forwards;
-    }
 
+    /* Responsive layouts */
 
-    @keyframes slideInBelow {
-            0% {
-        opacity: 0;
-        transform: translateY(80px);
+    @media (max-width: 1100px) {
+      .education-layout {
+        grid-template-columns: 220px minmax(0, 1fr);
       }
-      100% {
-        opacity: 1;
-        transform: translateY(0);
+
+      .campus-photo {
+        display: none;
+      }
+
+      .navlinks .nav-plain {
+        display: none;
       }
     }
-    .fade-slide-in-below {
-      opacity: 0;
-      animation-fill-mode: forwards;
+
+    @media (max-width: 700px) {
+      .topbar {
+        padding: 10px 14px;
+      }
+
+      .brand {
+        gap: 8px;
+        font-size: 0.95rem;
+      }
+
+      .brand-initial {
+        padding: 6px;
+      }
+
+      .navlinks {
+        gap: 8px;
+      }
+
+      .nav-dropdown-btn {
+        padding: 7px 11px;
+        font-size: 13px;
+      }
+
+      .hero {
+        min-height: 38vh;
+      }
+
+      .container {
+        margin: 18px auto;
+        padding: 14px;
+      }
+
+      .education-layout {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .profile-section {
+        padding: 20px;
+      }
+
+      .profile-description {
+        max-width: 480px;
+        text-align: center;
+      }
+
+      .content-card {
+        padding: 18px;
+      }
+
+      .university-header {
+        flex-wrap: wrap;
+      }
+
+      .university-dates {
+        width: 100%;
+        margin-left: 72px;
+        text-align: left;
+      }
+
+      .degree-details {
+        grid-template-columns: 1fr;
+      }
+
+      .gpa-chip {
+        justify-self: start;
+      }
+
+      .project-card {
+        flex-direction: column;
+      }
+
+      .project-image {
+        width: 100%;
+        height: 180px;
+      }
     }
 
-    .fade-slide-in-below { animation: slideInBelow 0.8s ease-out both; animation-delay: 0.2s; }
+    @media (max-width: 420px) {
+      .study-abroad {
+        align-items: flex-start;
+        flex-direction: column;
+      }
 
-    @media (max-width:768px){
-      .topbar{padding:10px 14px}
-      .brand{font-size:0.95rem}
-      .brand .initial{padding:6px;font-size:0.85rem}
-      .navlinks{gap:10px}
-      .navlinks a{font-size:13px;padding:6px 8px}
-      .nav-dropdown-btn{padding:6px 12px;font-size:13px}
-      .nav-dropdown-menu{min-width:180px;right:0}
+      .study-abroad img {
+        width: 100%;
+        height: 170px;
+      }
     }
-
   </style>
 </head>
+
 <body>
 
+  <!-- Navigation -->
   <header>
     <div class="topbar">
       <div class="brand" aria-label="Site owner">
-        <div class="initial">DS</div>
+        <div class="brand-initial">DS</div>
         <div>Dominic Saksa</div>
       </div>
+
       <nav class="navlinks" aria-label="Top navigation">
         <div class="nav-dropdown">
-          <button class="nav-dropdown-btn" id="navDropdownBtn" aria-haspopup="true" aria-expanded="false">Explore &#9662;</button>
-          <div class="nav-dropdown-menu" id="navDropdownMenu" role="menu">
-            <a href="../education/index.html" role="menuitem">Education</a>
-            <a href="../work/index.html" role="menuitem">Work Experience</a>
-            <a href="../computer/index.html" role="menuitem">Programming Projects</a>
-            <a href="../arcade/index.html" role="menuitem">Game Development</a>
-            <a href="../themepark/index.html" role="menuitem">Theme Parks</a>
+          <button
+            class="nav-dropdown-btn"
+            id="navDropdownBtn"
+            aria-haspopup="true"
+            aria-expanded="false"
+            aria-controls="navDropdownMenu">
+            Explore &#9662;
+          </button>
+
+          <div class="nav-dropdown-menu" id="navDropdownMenu">
+            <a href="../education/index.html">Education</a>
+            <a href="../work/index.html">Work Experience</a>
+            <a href="../computer/index.html">Programming Projects</a>
+            <a href="../arcade/index.html">Game Development</a>
+            <a href="../themepark/index.html">Theme Parks</a>
           </div>
         </div>
+
         <a href="../files/Resume.pdf" target="_blank" rel="noopener" class="nav-plain">Resume</a>
         <a href="mailto:domsaksa5@gmail.com" class="nav-plain">Email</a>
         <a href="../index.html" class="nav-plain">Home</a>
@@ -335,126 +826,435 @@
     </div>
   </header>
 
-  <section class="hero" role="banner">
-    <div class="hero-content ">
-      <div>
-        <div class="headline">Education</div>
-        <div style="color:rgba(255, 255, 255, 0.85);margin-top:6px">B.S. in Computer Engineering — Michigan State University</div>
+  <!-- Hero -->
+  <section class="hero" aria-label="Education introduction">
+    <div class="hero-content">
+      <div class="headline">Education</div>
+      <div class="hero-subtitle">
+        B.S. in Computer Engineering · Michigan State University
       </div>
     </div>
   </section>
 
-  <main class="container" role="main">
-    <section class="education-section" aria-labelledby="education-heading">
-      <div class="profile-section fade-slide-in-left">
-        <div class="profile-pic"><img src="assets/dom.JPG" alt="Dominic Saksa"></div>
-        <h3>Dominic Saksa</h3>
-        <p style="font-size: 15px; text-align: left;">Computer Engineering student pursuing a career in software engineering and embedded systems with experience in embedded programming, independent PCB design, and team-based application development.</p>
+  <main class="container">
+    <div class="education-layout">
+
+      <!-- Profile sidebar -->
+      <aside class="profile-section fade-in">
+        <div class="profile-pic">
+          <img src="assets/dom.JPG" alt="Dominic Saksa">
+        </div>
+
+        <h2>Dominic Saksa</h2>
+
+        <p style="font-size: 15px; text-align: left;">Computer Engineering student pursuing a career in software engineering and embedded systems with experience in embedded programming, software design and development, and team-based application development.</p>
+
         <div class="social-links">
-          <a href="https://www.linkedin.com/in/dominic-saksa-895165298/" target="_blank" aria-label="LinkedIn">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" width="24" height="24" fill="currentColor">
+          <a
+            href="https://www.linkedin.com/in/dominic-saksa-895165298/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
               <path d="M100.28 448H7.4V148.9h92.88zm-46.44-340.7a53.64 53.64 0 1 1 53.64-53.6 53.64 53.64 0 0 1-53.64 53.6zM447.9 448h-92.68V302.4c0-34.7-12.44-58.3-43.6-58.3-23.8 0-38 16-44.3 31.4-2.3 5.5-2.8 13.2-2.8 20.9V448h-92.7s1.2-261 0-288h92.7v40.8c-.2.3-.5.7-.7 1h.7v-1c12.3-19 34.3-46.1 83.3-46.1 60.8 0 106.5 39.7 106.5 125V448z"/>
             </svg>
           </a>
 
-          <a href="https://github.com/DmSka" target="_blank" aria-label="GitHub">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512" width="24" height="24" fill="currentColor">
+          <a
+            href="https://github.com/DmSka"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512">
               <path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3 0-5.2-1.6-5.2-3.6 0-2 2.3-3.6 5.2-3.6 2.9 0 5.2 1.6 5.2 3.6zm-32.1-6.3c-.7 1.6-2.8 2.1-4.6 1.1-1.9-1-2.8-2.8-2.1-4.4.7-1.6 2.8-2.1 4.6-1.1 1.9 1 2.8 2.8 2.1 4.4zm44.2-1.1c-1.9.7-4-.4-4.7-2.5-.7-2.1.3-4.5 2.2-5.2 1.9-.7 4 .4 4.7 2.5.7 2.1-.3 4.5-2.2 5.2zm16.2-12.2c-1.6 1.2-3.9.6-5.1-1.2-1.2-1.8-.6-4.1 1-5.3 1.6-1.2 3.9-.6 5.1 1.2 1.3 1.8.6 4.1-1 5.3zM248 8C111 8 0 119 0 256c0 110.6 71.5 204.4 170.7 237.5 12.5 2.3 17.1-5.4 17.1-12v-42.6c-69.4 15.1-83.9-33.5-83.9-33.5-11.3-28.7-27.6-36.3-27.6-36.3-22.6-15.5 1.7-15.2 1.7-15.2 25 1.8 38.1 25.7 38.1 25.7 22.2 38 58.3 27 72.5 20.7 2.3-16.1 8.7-27 15.8-33.2-55.3-6.3-113.3-27.6-113.3-122.8 0-27.1 9.7-49.2 25.6-66.5-2.6-6.3-11.1-31.8 2.4-66.3 0 0 21-6.7 68.7 25.5 19.9-5.5 41.3-8.2 62.6-8.3 21.3.1 42.7 2.8 62.6 8.3 47.7-32.3 68.6-25.5 68.6-25.5 13.5 34.5 5 60 2.4 66.3 16 17.3 25.6 39.4 25.6 66.5 0 95.4-58.1 116.4-113.6 122.6 8.9 7.7 16.9 23 16.9 46.4v68.8c0 6.6 4.5 14.3 17.2 11.9C424.5 460.4 496 366.6 496 256 496 119 385 8 248 8z"/>
             </svg>
           </a>
         </div>
-      </div>
-
-      <div class="edu-card fade-slide-in-below">
-        <h2 id="education-heading" class="edu-title">Education</h2>
-        <div class="edu-meta">Michigan State University — East Lansing, MI • August 2023 - Expected May 2027</div>
-
-        <div class="edu-list">
-            <article class="edu-item" aria-labelledby="msu-degree">
-                <h4 id="msu-degree">B.S. Computer Engineering</h4>
-                <p class="muted">Relevant coursework: Data Structures and Algorithms, Circuit Analysis, Electronic Circuits, Microprocessors and Digital Systems, Object-Oriented Software Design, Intro to Artificial Intelligence</p>
-                <p style="margin-top:8px"><span class="chip">GPA: 2.98</span></p>
-            </article>
-
-            <article class="edu-item" aria-labelledby="msu-degree">
-                <h4 id="msu-degree">Yonsei University — Seoul, South Korea</h4>
-                <p style="margin-top:8px"><span class="chip">Summer 2024 — Summer Semester Abroad</span></p>
-            </article>
-
-            <article class="edu-item" aria-labelledby="projects-heading">
-            <h4 id="projects-heading">Selected Academic Projects</h4>
-
-            <div class="project-block">
-                <img src="assets/atmMachine (1).png" alt="ATM State Machine" class="project-img">
-                <div class="project-content">
-                    <h5>ATM State Machine</h5>
-                    <p style="margin-top:8px"><span class="chip" style="color: #0f1724; background-color: #dddddd;">Verilog</span><span class="chip" style="color: #0f1724; background-color: #dddddd;">Vivado</span></p>
-                    <br>
-                    <p>Designed a finite state machine controlling an ATM with checking, savings, deposit, withdrawal, transfer, and bill pay functionality.</p>
-                    <br>
-                    <p>Interfaced with simulated hardware using 8-bit balances, transaction commands, and warning indicators on a 100 MHz clock.</p>
-                </div>
-            </div>
-
-            <div class="project-block">
-                <div class="project-content">
-                    <h5>ALU Project</h5>
-                    <p style="margin-top:8px"><span class="chip" style="color: #0f1724; background-color: #dddddd;">Verilog</span><span class="chip" style="color: #0f1724; background-color: #dddddd;">Vivado</span></p>
-                    <br>
-                    <p>Programmed an 8-bit ALU with four logic operators and multiplexer output selection.</p>
-                </div>
-            </div>
-
-            <div class="project-block">
-                <div class="project-content">
-                    <h5>Spartanoid | Object-Oriented Software Design</h5>
-                    <p style="margin-top:8px"><span class="chip" style="color: #0f1724; background-color: #dddddd;">C++</span></p>
-                    <br>
-                    <p>Led a team building a multi-level brick-breaker game with real-time physics, collision detection, and scoring.</p>
-                    <br>
-                    <p>Engineered a polymorphic game object architecture with the Visitor design pattern for heterogeneous object interactions, and XML-based level loading for dynamic configuration.</p>
-                </div>
-            </div>
-            </article>
-
-            <article class="edu-item" aria-labelledby="activities-heading">
-                <h4 id="activities-heading">Leadership & Collaboration</h4>
-                <p style="margin:6px 0 0">• Triangle Fraternity | MSU Chapter — FIRST Robotics Chair</p>
-                <p style="margin:6px 0 0">• IEEE | MSU Branch — Member</p>
-                <p style="margin:6px 0 0">• Talk of the Irish — Founder & Leader: Established and led the Notre Dame Preparatory podcast team to amplify the student voice.</p>
-            </article>
-
-        </div>
-      </div>
-
-      <aside class="msu-photo fade-slide-in-right" aria-label="MSU campus photo">
-        <img src="assets/beaumont-tower-2021.png" alt="beaumont-tower-2021">
       </aside>
 
-    </section>
+      <!-- Main content -->
+      <div class="content-column">
+
+        <!-- Academic background -->
+        <section class="content-card fade-in delay-1" aria-labelledby="academic-heading">
+          <h2 class="section-heading" id="academic-heading">Academic Background</h2>
+
+          <div class="university-header">
+            <div class="university-monogram">MSU</div>
+
+            <div class="university-info">
+              <h3>Michigan State University</h3>
+              <div class="degree-title">B.S. Computer Engineering</div>
+              <div class="university-location">East Lansing, Michigan</div>
+            </div>
+
+            <div class="university-dates">
+              <strong>2023–2027</strong>
+              <span>Expected May</span>
+            </div>
+          </div>
+
+          <div class="education-divider"></div>
+
+          <div class="degree-details">
+            <div>
+              <h4>Undergraduate Degree</h4>
+              <p>
+                August 2023 – Expected May 2027
+              </p>
+            </div>
+
+            <div class="gpa-chip">GPA: 2.96</div>
+          </div>
+
+          <div class="education-divider"></div>
+          
+        
+<h2 class="section-heading">Relevant Coursework</h2>
+
+<div class="coursework-grid">
+
+  <!-- Software Engineering & Computer Science -->
+  <div class="coursework-group">
+    <h3 class="coursework-heading">Software Engineering & Computer Science</h3>
+
+    <div class="course-card">
+      <div class="course-title">Translation of Programming Languages</div>
+      <div class="subchips">
+        <span class="subchip">C++</span>
+        <span class="subchip">WebAssembly</span>
+        <span class="subchip">ASTs</span>
+        <span class="subchip">Compilers</span>
+      </div>
+    </div>
+
+    <div class="course-card">
+      <div class="course-title">Computer Systems</div>
+      <div class="subchips">
+        <span class="subchip">C++</span>
+        <span class="subchip">Computer Architecture</span>
+      </div>
+    </div>
+
+    <div class="course-card">
+      <div class="course-title">
+        Operating Systems
+        <span class="course-status">Currently Taking</span>
+      </div>
+      <div class="subchips">
+      </div>
+    </div>
+
+    <div class="course-card">
+      <div class="course-title">Object-Oriented Software Design</div>
+      <div class="subchips">
+        <span class="subchip">C++</span>
+        <span class="subchip">UML</span>
+        <span class="subchip">XML</span>
+        <span class="subchip">Object-Oriented Design</span>
+      </div>
+    </div>
+
+    <div class="course-card">
+      <div class="course-title">Algorithms & Data Structures</div>
+      <div class="subchips">
+        <span class="subchip">C++</span>
+        <span class="subchip">Data Structures</span>
+        <span class="subchip">Algorithm Analysis</span>
+      </div>
+    </div>
+
+    <div class="course-card">
+      <div class="course-title">Introduction to Computer Security</div>
+      <div class="subchips">
+        <span class="subchip">Cryptography</span>
+        <span class="subchip">Buffer Overflows</span>
+        <span class="subchip">Network Security</span>
+        <span class="subchip">Wi-Fi Security</span>
+      </div>
+    </div>
+
+    <div class="course-card">
+      <div class="course-title">Web Application Architecture & Development</div>
+      <div class="subchips">
+        <span class="subchip">HTML</span>
+        <span class="subchip">CSS</span>
+        <span class="subchip">JavaScript</span>
+        <span class="subchip">SQL</span>
+      </div>
+    </div>
+
+    <div class="course-card">
+      <div class="course-title">Introduction to Artificial Intelligence</div>
+      <div class="subchips">
+        <span class="subchip">Python</span>
+        <span class="subchip">Machine Learning</span>
+        <span class="subchip">Reinforcement Learning</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Embedded Systems & Digital Hardware -->
+  <div class="coursework-group">
+    <h3 class="coursework-heading">Embedded Systems & Digital Hardware</h3>
+
+    <div class="course-card">
+      <div class="course-title">Microprocessors & Digital Systems</div>
+      <div class="subchips">
+        <span class="subchip">C</span>
+        <span class="subchip">Assembly</span>
+        <span class="subchip">Microprocessor Architecture</span>
+        <span class="subchip">Digital Logic</span>
+      </div>
+    </div>
+
+    <div class="course-card">
+      <div class="course-title">
+        Smart Sensor Systems
+        <span class="course-status">Currently Taking</span>
+      </div>
+    </div>
+
+    <div class="course-card">
+      <div class="course-title">
+        VLSI Design
+        <span class="course-status">Currently Taking</span>
+      </div>
+    </div>
+
+    <div class="course-card">
+      <div class="course-title">
+        Senior Design
+        <span class="course-status">Currently Taking</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Electrical Engineering & Signal Processing -->
+  <div class="coursework-group">
+    <h3 class="coursework-heading">Electrical Engineering & Signal Processing</h3>
+
+    <div class="course-card">
+      <div class="course-title">Signal Processing</div>
+      <div class="subchips">
+        <span class="subchip">MATLAB</span>
+        <span class="subchip">Fourier Transforms</span>
+        <span class="subchip">Digital Filters</span>
+        <span class="subchip">LTI Systems</span>
+      </div>
+    </div>
+
+    <div class="course-card">
+      <div class="course-title">Electronic Circuits</div>
+      <div class="subchips">
+        <span class="subchip">Transistors</span>
+        <span class="subchip">Diodes</span>
+        <span class="subchip">Nonlinear Circuit Elements</span>
+      </div>
+    </div>
+
+    <div class="course-card">
+      <div class="course-title">Circuits & Systems I</div>
+      <div class="subchips">
+        <span class="subchip">Circuit Analysis</span>
+      </div>
+    </div>
+
+    <div class="course-card">
+      <div class="course-title">Circuits & Systems II</div>
+        <div class="subchips">
+        <span class="subchip">Laplace Transforms</span>
+        <span class="subchip">Frequency Domain Analysis</span>
+      </div>
+    </div>
+
+    <div class="course-card">
+      <div class="course-title">Electronics Lab</div>
+      <div class="subchips">
+        <span class="subchip">Circuit Prototyping</span>
+        <span class="subchip">Oscilloscopes</span>
+        <span class="subchip">Lab Instrumentation</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+
+        </section>
+
+        <!-- Study abroad -->
+        <section class="content-card fade-in delay-1" aria-labelledby="international-heading">
+          <h2 class="section-heading" id="international-heading">International Experience</h2>
+
+          <div class="study-abroad">
+            <img
+              src="assets/yonsei-campus.jpg"
+              alt="Yonsei University campus"
+              onerror="this.style.display='none'">
+
+            <div>
+              <h3>Yonsei University</h3>
+              <div class="program">Summer Semester Abroad</div>
+              <p>Seoul, South Korea · Summer 2024</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Academic projects -->
+        <section class="content-card fade-in delay-2" aria-labelledby="projects-heading">
+          <h2 class="section-heading" id="projects-heading">Selected Academic Projects</h2>
+
+          <p class="section-description">
+            Projects developed through coursework, emphasizing digital systems,
+            software architecture, and programming.
+          </p>
+
+          <div class="project-list">
+
+            <article class="project-card">
+              <img
+                src="assets/atmMachine (1).png"
+                alt="ATM finite state machine project"
+                class="project-image">
+
+              <div class="project-content">
+                <h3>ATM State Machine</h3>
+
+                <div class="project-tags">
+                  <span class="project-tag">Verilog</span>
+                  <span class="project-tag">Vivado</span>
+                  <span class="project-tag">Finite State Machines</span>
+                </div>
+
+                <p>
+                  Designed a finite state machine controlling an ATM with
+                  checking, savings, deposit, withdrawal, transfer, and bill
+                  pay functionality. Interfaced with simulated hardware using
+                  8-bit balances, transaction commands, and warning indicators
+                  on a 100 MHz clock.
+                </p>
+              </div>
+            </article>
+
+            <article class="project-card">
+              <div class="project-content">
+                <h3>8-Bit Arithmetic Logic Unit</h3>
+
+                <div class="project-tags">
+                  <span class="project-tag">Verilog</span>
+                  <span class="project-tag">Vivado</span>
+                  <span class="project-tag">Digital Logic</span>
+                </div>
+
+                <p>
+                  Programmed an 8-bit ALU with four logic operators and
+                  multiplexer-based output selection.
+                </p>
+              </div>
+            </article>
+
+            <article class="project-card">
+              <div class="project-content">
+                <h3>Spartanoid</h3>
+
+                <div class="project-tags">
+                  <span class="project-tag">C++</span>
+                  <span class="project-tag">Object-Oriented Design</span>
+                  <span class="project-tag">XML</span>
+                </div>
+
+                <p>
+                  Led a team building a multi-level brick-breaker game with
+                  real-time physics, collision detection, and scoring.
+                  Engineered a polymorphic game object architecture using the
+                  Visitor design pattern for heterogeneous object interactions,
+                  along with XML-based level loading for dynamic configuration.
+                </p>
+              </div>
+            </article>
+
+          </div>
+        </section>
+
+        <!-- Leadership -->
+        <section class="content-card fade-in delay-3" aria-labelledby="leadership-heading">
+          <h2 class="section-heading" id="leadership-heading">Leadership & Involvement</h2>
+
+          <div class="leadership-list">
+
+            <article class="leadership-item">
+              <h3>Triangle Fraternity: MSU Chapter</h3>
+              <p>FIRST Robotics Chair</p>
+            </article>
+
+            <article class="leadership-item">
+              <h3>IEEE: MSU Branch</h3>
+              <p>Member</p>
+            </article>
+
+            <article class="leadership-item">
+              <h3>Talk of the Irish</h3>
+              <p>
+                Founder & Leader. Established and led the Notre Dame
+                Preparatory podcast team to amplify the student voice.
+              </p>
+            </article>
+
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Campus photo -->
+      <aside class="campus-photo fade-in delay-2" aria-label="Michigan State University campus">
+        <img
+          src="assets/beaumont-tower-2021.png"
+          alt="Beaumont Tower at Michigan State University">
+      </aside>
+
+    </div>
   </main>
 
-  <footer style="text-align:center;padding:28px 12px;color:var(--muted);font-size:0.95rem">
-    Dominic Saksa — Computer Engineering Student
-    <p style="font-size: 14px;">domsaksa5@gmail.com</p>
+  <footer>
+    Dominic Saksa · Computer Engineering Student · Michigan State University
+    <p>domsaksa5@gmail.com</p>
   </footer>
 
   <script>
-    (function() {
-      var btn = document.getElementById('navDropdownBtn');
-      var menu = document.getElementById('navDropdownMenu');
+    (function () {
+      const btn = document.getElementById('navDropdownBtn');
+      const menu = document.getElementById('navDropdownMenu');
+
       if (!btn || !menu) return;
-      btn.addEventListener('click', function(e) {
-        e.stopPropagation();
-        menu.classList.toggle('show');
+
+      function closeMenu() {
+        menu.classList.remove('show');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+
+      btn.addEventListener('click', function (event) {
+        event.stopPropagation();
+
+        const isOpen = menu.classList.toggle('show');
+        btn.setAttribute('aria-expanded', String(isOpen));
       });
-      document.addEventListener('click', function(e) {
-        if (!menu.contains(e.target) && e.target !== btn) {
-          menu.classList.remove('show');
+
+      document.addEventListener('click', function (event) {
+        if (!menu.contains(event.target) && !btn.contains(event.target)) {
+          closeMenu();
         }
       });
-      menu.querySelectorAll('a').forEach(function(link) {
-        link.addEventListener('click', function() { menu.classList.remove('show'); });
+
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') {
+          closeMenu();
+          btn.focus();
+        }
+      });
+
+      menu.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', closeMenu);
       });
     })();
   </script>

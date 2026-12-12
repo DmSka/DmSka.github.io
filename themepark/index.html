@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Theme Parks & Attractions | Dominic Saksa</title>
+  <title>Theme Parks & Attractions</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -509,15 +509,23 @@
 
     .coaster-gallery {
       display: grid;
-      grid-template-columns: repeat(2,minmax(0,1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       grid-auto-rows: 145px;
       gap: 3px;
       overflow: hidden;
       background: #e9edf2;
     }
 
-    .coaster-gallery .gallery-trigger:only-child {
-      grid-column: span 2;
+    .coaster-gallery .gallery-trigger {
+      width: 100%;
+      height: 145px;
+      min-height: 0;
+    }
+
+    .coaster-gallery .gallery-trigger img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
 
     .coaster-info {
@@ -959,104 +967,142 @@
 
       <!-- Featured projects -->
       <section class="content-section" id="featured">
-        <div class="section-header">
-          <div>
-            <h2 class="section-heading">Featured Projects</h2>
-            <p class="section-description">
-              Larger concepts, themed environments, and original attractions.
-            </p>
+      <div class="featured-grid">
+
+        <!-- Lord of the Rings -->
+        <article class="featured-card">
+          <div class="featured-image">
+            <button class="gallery-trigger"
+                    aria-label="View Lord of the Rings concept images">
+              <img src="assets/hero-background.jpg"
+                  alt="Lord of the Rings themed land concept"
+                  onerror="this.closest('.featured-image').style.display='none'">
+            </button>
           </div>
-          <span class="section-count">Project Showcase</span>
-        </div>
 
-        <div class="featured-grid">
+          <div class="featured-body">
+            <div class="project-category">Themed Land Concept</div>
+            <h3 class="project-title">The Lord of the Rings, Epic Universe Concept</h3>
+            <p class="project-description">
+              A separate concept website exploring a Lord of the Rings
+              themed land at Universal Epic Universe, including its
+              environments, attractions, and immersive details.
+            </p>
 
-          <!-- DM Gardens Asia -->
-          <article class="featured-card large">
-            <div class="featured-image">
-              <button class="gallery-trigger"
-                      aria-label="View DM Gardens Asia images">
-                <img src="assets/backgroundRides.jpg"
-                     alt="DM Gardens Asia theme park concept">
-              </button>
+            <div class="project-actions">
+              <a class="project-link dark"
+                href="https://dmska.github.io/LordOfTheRingsThemeParkLand/"
+                target="_blank" rel="noopener noreferrer">
+                Explore LOTR Concept ↗
+              </a>
             </div>
+          </div>
+        </article>
 
-            <div class="featured-body">
-              <div class="project-category">Original Theme Park Concept</div>
-              <h3 class="project-title">DM Gardens Asia</h3>
-              <p class="project-description">
-                An original theme park concept exploring attractions and themed
-                environments inspired by different regions of Asia. The park
-                features distinct areas, each with its own identity, attractions,
-                and storytelling.
-              </p>
+        <!-- Fallout -->
+        <article class="featured-card">
+          <div class="featured-image">
+            <button class="gallery-trigger"
+                    aria-label="View Fallout the Ride images">
+              <img src="assets/FalloutTheRide (2).jpg"
+                  alt="Fallout the Ride concept">
+            </button>
+            <button class="gallery-trigger" aria-label="View Fallout the Ride queue image">
+              <img src="assets/FalloutRobots.jpg" alt="Fallout the Ride Robots">
+            </button>
+            <button class="gallery-trigger" aria-label="View Fallout the Ride queue image">
+              <img src="assets/FalloutVault.jpg" alt="Fallout the Ride Vault">
+            </button>
+            <button class="gallery-trigger" aria-label="View Fallout the Ride queue image">
+              <img src="assets/FalloutRocket.jpg" alt="Fallout the Ride Rocket">
+            </button>
+            <button class="gallery-trigger" aria-label="View Fallout the Ride queue image">
+              <img src="assets/FalloutRide.jpg" alt="Fallout the Ride Ride">
+            </button>
+            <button class="gallery-trigger" aria-label="View Fallout the Ride queue image">
+              <img src="assets/FalloutFlyby.jpg" alt="Fallout the Ride Flyby">
+            </button>
+            <button class="gallery-trigger" aria-label="View Fallout the Ride queue image">
+              <img src="assets/FalloutQueue.jpg" alt="Fallout the Ride Queue">
+            </button>
+            <button class="gallery-trigger" aria-label="View Fallout the Ride queue image">
+              <img src="assets/FalloutQueue2.jpg" alt="Fallout the Ride Queue 2">
+            </button>
+            <button class="gallery-trigger" aria-label="View Fallout the Ride queue image">
+              <img src="assets/FalloutQueue3.jpg" alt="Fallout the Ride Queue 3">
+            </button>
+            <button class="gallery-trigger" aria-label="View Fallout the Ride queue image">
+              <img src="assets/FalloutQueue4.jpg" alt="Fallout the Ride Queue 4">
+            </button>
+            <button class="gallery-trigger" aria-label="View Fallout the Ride queue image">
+              <img src="assets/FalloutQueue5.jpg" alt="Fallout the Ride Queue 5">
+            </button>
+            <button class="gallery-trigger" aria-label="View Fallout the Ride queue image">
+              <img src="assets/FalloutQueue6.jpg" alt="Fallout the Ride Queue 6">
+            </button>
+            <button class="gallery-trigger" aria-label="View Fallout the Ride queue image">
+              <img src="assets/FalloutQueue7.jpg" alt="Fallout the Ride Queue 7">
+            </button>
+            <button class="gallery-trigger" aria-label="View Fallout the Ride queue image">
+              <img src="assets/FalloutQueue8.jpg" alt="Fallout the Ride Queue 8">
+            </button>
+            <button class="gallery-trigger" aria-label="View Fallout the Ride queue image">
+              <img src="assets/FalloutQueue9.jpg" alt="Fallout the Ride Queue 9">
+            </button>
+            <button class="gallery-trigger" aria-label="View Fallout the Ride area image">
+              <img src="assets/FalloutArea.jpg" alt="Fallout the Ride Area">
+            </button>
+            <button class="gallery-trigger" aria-label="View Fallout the Ride entrance image">
+              <img src="assets/FalloutAreaEntrance.jpg" alt="Fallout the Ride Area Entrance">
+            </button>
+          </div>
 
-              <div class="project-actions">
-                <a href="#coasters" class="project-link">Explore Attractions ↓</a>
-              </div>
+          <div class="featured-body">
+            <div class="project-category">Ride Concept</div>
+            <h3 class="project-title">Fallout: The Ride</h3>
+            <p class="project-description">
+              A roller coaster concept based on the Fallout universe.
+              Guests travel from the ruins of Red Rocket toward Vault 221
+              in an attraction inspired by the game's post-apocalyptic world.
+            </p>
+
+            <div class="project-actions">
+              <a class="project-link"
+                href="https://www.youtube.com/watch?v=Q3HAxWj7Ns4"
+                target="_blank" rel="noopener noreferrer">
+                Watch Ride Video ↗
+              </a>
             </div>
-          </article>
+          </div>
+        </article>
 
-          <!-- Fallout -->
-          <article class="featured-card">
-            <div class="featured-image">
-              <button class="gallery-trigger"
-                      aria-label="View Fallout the Ride images">
-                <img src="assets/falloutTheRide.jpg"
-                     alt="Fallout the Ride concept">
-              </button>
+        <!-- DM Gardens Asia -->
+        <article class="featured-card large">
+          <div class="featured-image">
+            <button class="gallery-trigger"
+                    aria-label="View DM Gardens Asia images">
+              <img src="assets/backgroundRides.jpg"
+                  alt="DM Gardens Asia theme park concept">
+            </button>
+          </div>
+
+          <div class="featured-body">
+            <div class="project-category">Original Theme Park Concept</div>
+            <h3 class="project-title">DM Gardens Asia</h3>
+            <p class="project-description">
+              An original theme park concept exploring attractions and themed
+              environments inspired by different regions of Asia. The park
+              features distinct areas, each with its own identity, attractions,
+              and storytelling.
+            </p>
+
+            <div class="project-actions">
+              <a href="#coasters" class="project-link">Explore Attractions ↓</a>
             </div>
+          </div>
+        </article>
 
-            <div class="featured-body">
-              <div class="project-category">Ride Concept</div>
-              <h3 class="project-title">Fallout: The Ride</h3>
-              <p class="project-description">
-                A roller coaster concept based on the Fallout universe.
-                Guests travel from the ruins of Red Rocket toward Vault 221
-                in an attraction inspired by the game's post-apocalyptic world.
-              </p>
-
-              <div class="project-actions">
-                <a class="project-link"
-                   href="https://www.youtube.com/watch?v=8cOhtVKvsXw"
-                   target="_blank" rel="noopener noreferrer">
-                  Watch Ride Video ↗
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Lord of the Rings -->
-          <article class="featured-card">
-            <div class="featured-image">
-              <button class="gallery-trigger"
-                      aria-label="View Lord of the Rings concept images">
-                <img src="assets/hero-background.jpg"
-                     alt="Lord of the Rings themed land concept"
-                     onerror="this.closest('.featured-image').style.display='none'">
-              </button>
-            </div>
-
-            <div class="featured-body">
-              <div class="project-category">Themed Land Concept</div>
-              <h3 class="project-title">The Lord of the Rings – Epic Universe</h3>
-              <p class="project-description">
-                A separate concept website exploring a Lord of the Rings
-                themed land at Universal Epic Universe, including its
-                environments, attractions, and immersive details.
-              </p>
-
-              <div class="project-actions">
-                <a class="project-link dark"
-                   href="https://dmska.github.io/LordOfTheRingsThemeParkLand/"
-                   target="_blank" rel="noopener noreferrer">
-                  Explore LOTR Concept ↗
-                </a>
-              </div>
-            </div>
-          </article>
-
-        </div>
+      </div>
       </section>
 
       <!-- Coaster showcase -->
@@ -1072,6 +1118,110 @@
         </div>
 
         <div class="coaster-grid">
+          <!-- Cyberhawk -->
+          <article class="coaster-card">
+            <div class="coaster-gallery">
+              <button class="gallery-trigger"
+                      aria-label="View Cyberhawk overview image 1">
+                <img src="assets/cyberhawkOverview.jpg"
+                    alt="Cyberhawk coaster overview">
+              </button>
+
+              <button class="gallery-trigger"
+                      aria-label="View Cyberhawk overview image 2">
+                <img src="assets/cyberhawOverview2.jpg"
+                    alt="Cyberhawk coaster alternate overview">
+              </button>
+            </div>
+
+            <div class="coaster-info">
+              <div class="coaster-location">Ride Concept</div>
+              <h3>Cyberhawk</h3>
+              <p>
+                A unique B&M Flying Coaster featuring original track elements
+                and an innovative layout. Cyberhawk combines dynamic flying
+                maneuvers, inversions, and high-speed transitions to create
+                a distinctive flying coaster experience.
+              </p>
+            </div>
+          </article>
+
+          <article class="coaster-card">
+            <div class="coaster-gallery">
+              <button class="gallery-trigger" aria-label="View Extinction image">
+                <img src="assets/extinction.jpg" alt="Extinction coaster overview">
+              </button>
+              <button class="gallery-trigger" aria-label="View Extinction image 1">
+                <img src="assets/extinction1.jpg" alt="Extinction coaster track">
+              </button>
+              <button class="gallery-trigger" aria-label="View Extinction image 2">
+                <img src="assets/extinction2.jpg" alt="Extinction coaster Queue">
+              </button>
+              <button class="gallery-trigger" aria-label="View Extinction image 3">
+                <img src="assets/extinction3.jpg" alt="Extinction coaster station">
+              </button>
+              <button class="gallery-trigger" aria-label="View Extinction image 4">
+                <img src="assets/extinction4.jpg" alt="Extinction coaster Dinosaur">
+              </button>
+            </div>
+
+            <div class="coaster-info">
+              <div class="coaster-location">Ride Concept</div>
+              <h3>Extinction</h3>
+              <p>
+                Mack Extreme Spinning Coaster concept with a caveman theme. The ride features a unique spinning mechanism, high-speed drops and inversions, and immersive rockwork and onboard audio.
+              </p>
+            </div>
+          </article>
+
+          <article class="coaster-card">
+            <div class="coaster-gallery">
+              <button class="gallery-trigger" aria-label="View Guilded Messenger image 1">
+                <img src="assets/GuildedThumbnail.JPG" alt="Guilded Messenger coaster overview">
+              </button>
+              <button class="gallery-trigger" aria-label="View Guilded Messenger image 2">
+                <img src="assets/guildedStation.jpg" alt="Guilded Messenger Station">
+              </button>
+              <button class="gallery-trigger" aria-label="View Guilded Messenger image 2">
+                <img src="assets/guildedPreShow.jpg" alt="Guilded Messenger PreShow">
+              </button>
+              <button class="gallery-trigger" aria-label="View Guilded Messenger image 2">
+                <img src="assets/guildedLockers.jpg" alt="Guilded Messenger Lockers">
+              </button>
+              <button class="gallery-trigger" aria-label="View Guilded Messenger image 2">
+                <img src="assets/guildedQueue.jpg" alt="Guilded Messenger Queue">
+              </button>
+              <button class="gallery-trigger" aria-label="View Guilded Messenger image 2">
+                <img src="assets/guildedQueue2.jpg" alt="Guilded Messenger Queue 2">
+              </button>
+              <button class="gallery-trigger" aria-label="View Guilded Messenger image 2">
+                <img src="assets/guildedQueue3.jpg" alt="Guilded Messenger Queue 3">
+              </button>
+              <button class="gallery-trigger" aria-label="View Guilded Messenger image 2">
+                <img src="assets/guildedQueue4.jpg" alt="Guilded Messenger Queue 4">
+              </button>
+              <button class="gallery-trigger" aria-label="View Guilded Messenger image 2">
+                <img src="assets/guildedQueue5.jpg" alt="Guilded Messenger Queue5">
+              </button>
+              <button class="gallery-trigger" aria-label="View Guilded Messenger image 2">
+                <img src="assets/guildedQueue6.jpg" alt="Guilded Messenger Queue6">
+              </button>
+              <button class="gallery-trigger" aria-label="View Guilded Messenger image 2">
+                <img src="assets/guildedEntrance.jpg" alt="Guilded Messenger Entrance">
+              </button>
+              <button class="gallery-trigger" aria-label="View Guilded Messenger image 2">
+                <img src="assets/guildedBarrel.jpg" alt="Guilded Messenger Barrel">
+              </button>
+            </div>
+
+            <div class="coaster-info">
+              <div class="coaster-location">Ride Concept</div>
+              <h3>Guilded Messenger</h3>
+              <p>
+                Dualing Launched B&M Flying Coasters with interlocking track design and a unique owl theme. The ride features a launch sequence, inversions, and a high-speed duel between the two sides of the mobius loop coaster.
+              </p>
+            </div>
+          </article>
 
           <!-- Tori -->
           <article class="coaster-card">
@@ -1221,6 +1371,21 @@
                 <img src="assets/tot2.jpg"
                      alt="Tower of Terror recreation">
               </button>
+              <button class="gallery-trigger" aria-label="View Tower of Terror image 2">
+                <img src="assets/TOT_entrance.jpg" alt="Tower of Terror Entrance">
+              </button>
+              <button class="gallery-trigger" aria-label="View Tower of Terror image 3">
+                <img src="assets/TOT_queue1.jpg" alt="Tower of Terror Queue">
+              </button>
+              <button class="gallery-trigger" aria-label="View Tower of Terror image 4">
+                <img src="assets/TOT_queue2.jpg" alt="Tower of Terror Queue 2">
+              </button>
+              <button class="gallery-trigger" aria-label="View Tower of Terror image 5">
+                <img src="assets/TOT_exit.jpg" alt="Tower of Terror Exit">
+              </button>
+              <button class="gallery-trigger" aria-label="View Tower of Terror image 6">
+                <img src="assets/TOT_storm.jpg" alt="Tower of Terror Storm">
+              </button>
             </div>
 
             <div class="recreation-info">
@@ -1238,6 +1403,24 @@
                       aria-label="View Rock 'n' Roller Coaster images">
                 <img src="assets/RnR.jpg"
                      alt="Rock 'n' Roller Coaster recreation">
+              </button>
+              <button class="gallery-trigger" aria-label="View Rock 'n' Roller Coaster image 2">
+                <img src="assets/RockNRollerQueue.jpg" alt="Rock 'n' Roller Coaster Queue">
+              </button>
+              <button class="gallery-trigger" aria-label="View Rock 'n' Roller Coaster image 3">
+                <img src="assets/RockNRollerEntrance.jpg" alt="Rock 'n' Roller Coaster Entrance">
+              </button>
+              <button class="gallery-trigger" aria-label="View Rock 'n' Roller Coaster image 4">
+                <img src="assets/RockNRollerStation.jpg" alt="Rock 'n' Roller Coaster Station">
+              </button>
+              <button class="gallery-trigger" aria-label="View Rock 'n' Roller Coaster image 5">
+                <img src="assets/RocknRollerLaunch.jpg" alt="Rock 'n' Roller Coaster Launch">
+              </button>
+              <button class="gallery-trigger" aria-label="View Rock 'n' Roller Coaster image 6">
+                <img src="assets/RocknRollerGateway.jpg" alt="Rock 'n' Roller Coaster Gateway">
+              </button>
+              <button class="gallery-trigger" aria-label="View Rock 'n' Roller Coaster image 7">
+                <img src="assets/RocknRollerO.jpg" alt="Rock 'n' Roller Coaster Hollywood Sign">
               </button>
             </div>
 

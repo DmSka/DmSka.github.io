@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Theme Park Design</title>
+  <title>Theme Parks & Attractions | Dominic Saksa</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,8 +42,16 @@
       background: #f5f6f8;
     }
 
+    body.lightbox-open {
+      overflow: hidden;
+    }
+
     a {
       color: inherit;
+    }
+
+    button {
+      font-family: inherit;
     }
 
     /* Navigation */
@@ -309,7 +317,7 @@
       fill: white;
     }
 
-    /* Section styling */
+    /* Sections */
 
     .content-section {
       margin-bottom: 48px;
@@ -341,6 +349,38 @@
       color: var(--muted);
       font-size: .8rem;
       white-space: nowrap;
+    }
+
+    /* Image buttons */
+
+    .gallery-trigger {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-width: 0;
+      padding: 0;
+      overflow: hidden;
+      border: 0;
+      background: transparent;
+      cursor: zoom-in;
+    }
+
+    .gallery-trigger img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .35s, filter .35s;
+    }
+
+    .gallery-trigger:hover img {
+      transform: scale(1.045);
+      filter: brightness(.9);
+    }
+
+    .gallery-trigger:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: -3px;
     }
 
     /* Featured projects */
@@ -383,18 +423,6 @@
       min-height: 300px;
     }
 
-    .featured-image img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform .35s;
-    }
-
-    .featured-card:hover .featured-image img {
-      transform: scale(1.035);
-    }
-
     .featured-body {
       padding: 22px;
     }
@@ -420,23 +448,6 @@
       color: #5d6673;
       font-size: .88rem;
       line-height: 1.75;
-    }
-
-    .project-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-top: 16px;
-    }
-
-    .tag {
-      padding: 5px 9px;
-      color: #48515e;
-      background: #f1f3f5;
-      border: 1px solid #e5e7eb;
-      border-radius: 6px;
-      font-size: .72rem;
-      font-weight: 600;
     }
 
     .project-actions {
@@ -505,19 +516,8 @@
       background: #e9edf2;
     }
 
-    .coaster-gallery img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .coaster-gallery img:only-child {
+    .coaster-gallery .gallery-trigger:only-child {
       grid-column: span 2;
-    }
-
-    .coaster-gallery img:first-child:nth-last-child(3) {
-      grid-row: span 2;
     }
 
     .coaster-info {
@@ -545,7 +545,7 @@
       text-transform: uppercase;
     }
 
-    /* Recreations */
+    /* Digital recreations */
 
     .recreation-grid {
       display: grid;
@@ -559,13 +559,18 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       box-shadow: 0 3px 12px rgba(2,6,23,.035);
+      transition: transform .22s, box-shadow .22s;
     }
 
-    .recreation-card img {
-      display: block;
-      width: 100%;
+    .recreation-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 24px rgba(2,6,23,.09);
+    }
+
+    .recreation-image {
       height: 210px;
-      object-fit: cover;
+      overflow: hidden;
+      background: #e9edf2;
     }
 
     .recreation-info {
@@ -584,6 +589,144 @@
       line-height: 1.6;
     }
 
+    /* Image gallery lightbox */
+
+    .gallery-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 30px;
+      background: rgba(5,9,16,.95);
+      backdrop-filter: blur(8px);
+    }
+
+    .gallery-lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-content {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: min(1100px,100%);
+      max-height: 100%;
+    }
+
+    .lightbox-image-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: min(72vh,760px);
+    }
+
+    .lightbox-image {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 5px;
+      user-select: none;
+    }
+
+    .lightbox-caption {
+      margin-top: 16px;
+      color: white;
+      font-size: .95rem;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .lightbox-counter {
+      margin-top: 6px;
+      color: rgba(255,255,255,.6);
+      font-size: .8rem;
+    }
+
+    .lightbox-close,
+    .lightbox-arrow {
+      position: absolute;
+      display: grid;
+      place-items: center;
+      color: white;
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 50%;
+      cursor: pointer;
+      transition: background .2s, transform .2s;
+    }
+
+    .lightbox-close:hover,
+    .lightbox-arrow:hover {
+      background: rgba(255,255,255,.25);
+    }
+
+    .lightbox-close {
+      top: 20px;
+      right: 25px;
+      width: 44px;
+      height: 44px;
+      font-size: 1.6rem;
+    }
+
+    .lightbox-arrow {
+      top: 50%;
+      width: 48px;
+      height: 48px;
+      font-size: 1.7rem;
+      transform: translateY(-50%);
+    }
+
+    .lightbox-arrow:hover {
+      transform: translateY(-50%) scale(1.06);
+    }
+
+    .lightbox-prev {
+      left: 20px;
+    }
+
+    .lightbox-next {
+      right: 20px;
+    }
+
+    .lightbox-thumbnails {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      max-width: 100%;
+      margin-top: 17px;
+      overflow-x: auto;
+      padding: 4px;
+    }
+
+    .lightbox-thumbnails button {
+      flex: 0 0 64px;
+      width: 64px;
+      height: 46px;
+      padding: 0;
+      overflow: hidden;
+      border: 2px solid transparent;
+      border-radius: 5px;
+      background: transparent;
+      opacity: .55;
+      cursor: pointer;
+    }
+
+    .lightbox-thumbnails button.active {
+      border-color: var(--accent);
+      opacity: 1;
+    }
+
+    .lightbox-thumbnails img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
     /* Footer */
 
     footer {
@@ -599,6 +742,8 @@
       margin: 7px 0 0;
       font-size: .82rem;
     }
+
+    /* Responsive */
 
     @media (max-width: 1000px) {
       .page-container {
@@ -684,10 +829,40 @@
       .section-count {
         display: none;
       }
+
+      .gallery-lightbox {
+        padding: 15px;
+      }
+
+      .lightbox-image-container {
+        height: 65vh;
+      }
+
+      .lightbox-close {
+        top: 12px;
+        right: 12px;
+      }
+
+      .lightbox-arrow {
+        top: auto;
+        bottom: 80px;
+        width: 40px;
+        height: 40px;
+      }
+
+      .lightbox-prev {
+        left: 12px;
+      }
+
+      .lightbox-next {
+        right: 12px;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
+      *,
+      *::before,
+      *::after {
         scroll-behavior: auto !important;
         transition-duration: .01ms !important;
       }
@@ -732,8 +907,9 @@
       <div class="hero-eyebrow">Creative Design · Engineering · Immersion</div>
       <h1>Theme Parks & Attractions</h1>
       <p>
-        Exploring the intersection of storytelling, computer programming, electricalengineering, and immersive
-        experiences through theme park concepts and realistic digital roller coaster designs.
+        Exploring the intersection of storytelling, computer programming,
+        electrical engineering, and immersive experiences through theme park
+        concepts and realistic digital roller coaster designs.
       </p>
 
       <div class="hero-links">
@@ -764,14 +940,14 @@
 
       <div class="social-links">
         <a href="https://www.linkedin.com/in/dominic-saksa-895165298/"
-           target="_blank" rel="noopener" aria-label="LinkedIn">
+           target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
             <path d="M100.28 448H7.4V148.9h92.88zm-46.44-340.7a53.64 53.64 0 1 1 53.64-53.6 53.64 53.64 0 0 1-53.64 53.6zM447.9 448h-92.68V302.4c0-34.7-12.44-58.3-43.6-58.3-23.8 0-38 16-44.3 31.4-2.3 5.5-2.8 13.2-2.8 20.9V448h-92.7s1.2-261 0-288h92.7v40.8c-.2.3-.5.7-.7 1h.7v-1c12.3-19 34.3-46.1 83.3-46.1 60.8 0 106.5 39.7 106.5 125V448z"/>
           </svg>
         </a>
 
         <a href="https://github.com/DmSka"
-           target="_blank" rel="noopener" aria-label="GitHub">
+           target="_blank" rel="noopener noreferrer" aria-label="GitHub">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512">
             <path d="M248 8C111 8 0 119 0 256c0 110.6 71.5 204.4 170.7 237.5 12.5 2.3 17.1-5.4 17.1-12v-42.6c-69.4 15.1-83.9-33.5-83.9-33.5-11.3-28.7-27.6-36.3-27.6-36.3-22.6-15.5 1.7-15.2 1.7-15.2 25 1.8 38.1 25.7 38.1 25.7 22.2 38 58.3 27 72.5 20.7 2.3-16.1 8.7-27 15.8-33.2-55.3-6.3-113.3-27.6-113.3-122.8 0-27.1 9.7-49.2 25.6-66.5-2.6-6.3-11.1-31.8 2.4-66.3 0 0 21-6.7 68.7 25.5 19.9-5.5 41.3-8.2 62.6-8.3 21.3.1 42.7 2.8 62.6 8.3 47.7-32.3 68.6-25.5 68.6-25.5 13.5 34.5 5 60 2.4 66.3 16 17.3 25.6 39.4 25.6 66.5 0 95.4-58.1 116.4-113.6 122.6 8.9 7.7 16.9 23 16.9 46.4v68.8c0 6.6 4.5 14.3 17.2 11.9C424.5 460.4 496 366.6 496 256 496 119 385 8 248 8z"/>
           </svg>
@@ -798,7 +974,11 @@
           <!-- DM Gardens Asia -->
           <article class="featured-card large">
             <div class="featured-image">
-              <img src="assets/backgroundRides.jpg" alt="DM Gardens Asia theme park concept">
+              <button class="gallery-trigger"
+                      aria-label="View DM Gardens Asia images">
+                <img src="assets/backgroundRides.jpg"
+                     alt="DM Gardens Asia theme park concept">
+              </button>
             </div>
 
             <div class="featured-body">
@@ -820,7 +1000,11 @@
           <!-- Fallout -->
           <article class="featured-card">
             <div class="featured-image">
-              <img src="assets/falloutTheRide.jpg" alt="Fallout the Ride concept">
+              <button class="gallery-trigger"
+                      aria-label="View Fallout the Ride images">
+                <img src="assets/falloutTheRide.jpg"
+                     alt="Fallout the Ride concept">
+              </button>
             </div>
 
             <div class="featured-body">
@@ -835,19 +1019,22 @@
               <div class="project-actions">
                 <a class="project-link"
                    href="https://www.youtube.com/watch?v=8cOhtVKvsXw"
-                   target="_blank" rel="noopener">
+                   target="_blank" rel="noopener noreferrer">
                   Watch Ride Video ↗
                 </a>
               </div>
             </div>
           </article>
 
-          <!-- LOTR -->
+          <!-- Lord of the Rings -->
           <article class="featured-card">
             <div class="featured-image">
-              <img src="assets/hero-background.jpg"
-                   alt="Lord of the Rings themed land concept"
-                   onerror="this.style.display='none'">
+              <button class="gallery-trigger"
+                      aria-label="View Lord of the Rings concept images">
+                <img src="assets/hero-background.jpg"
+                     alt="Lord of the Rings themed land concept"
+                     onerror="this.closest('.featured-image').style.display='none'">
+              </button>
             </div>
 
             <div class="featured-body">
@@ -860,10 +1047,9 @@
               </p>
 
               <div class="project-actions">
-                <!-- Replace the URL with your actual LOTR website address -->
                 <a class="project-link dark"
                    href="https://dmska.github.io/LordOfTheRingsThemeParkLand/"
-                   target="_blank" rel="noopener">
+                   target="_blank" rel="noopener noreferrer">
                   Explore LOTR Concept ↗
                 </a>
               </div>
@@ -890,8 +1076,21 @@
           <!-- Tori -->
           <article class="coaster-card">
             <div class="coaster-gallery">
-              <img src="assets/tori.jpg" alt="Tori coaster overview">
+              <button class="gallery-trigger" aria-label="View Tori image 1">
+                <img src="assets/tori.jpg" alt="Tori coaster overview">
+              </button>
+
+              <!-- Add more images to this ride by copying a button:
+              <button class="gallery-trigger" aria-label="View Tori image 2">
+                <img src="assets/tori2.jpg" alt="Tori coaster track layout">
+              </button>
+
+              <button class="gallery-trigger" aria-label="View Tori image 3">
+                <img src="assets/tori3.jpg" alt="Tori coaster station">
+              </button>
+              -->
             </div>
+
             <div class="coaster-info">
               <div class="coaster-location">DM Gardens Asia · Japan</div>
               <h3>Tori</h3>
@@ -904,8 +1103,11 @@
           <!-- Sakana -->
           <article class="coaster-card">
             <div class="coaster-gallery">
-              <img src="assets/Sakana.jpg" alt="Sakana coaster overview">
+              <button class="gallery-trigger" aria-label="View Sakana image 1">
+                <img src="assets/Sakana.jpg" alt="Sakana coaster overview">
+              </button>
             </div>
+
             <div class="coaster-info">
               <div class="coaster-location">DM Gardens Asia · Japan</div>
               <h3>Sakana</h3>
@@ -918,8 +1120,11 @@
           <!-- Raging Yak -->
           <article class="coaster-card">
             <div class="coaster-gallery">
-              <img src="assets/nepal.jpg" alt="Raging Yak coaster overview">
+              <button class="gallery-trigger" aria-label="View Raging Yak image 1">
+                <img src="assets/nepal.jpg" alt="Raging Yak coaster overview">
+              </button>
             </div>
+
             <div class="coaster-info">
               <div class="coaster-location">DM Gardens Asia · Nepal</div>
               <h3>Raging Yak</h3>
@@ -933,8 +1138,11 @@
           <!-- Iron Elephant -->
           <article class="coaster-card">
             <div class="coaster-gallery">
-              <img src="assets/Changu.jpg" alt="Iron Elephant coaster overview">
+              <button class="gallery-trigger" aria-label="View Iron Elephant image 1">
+                <img src="assets/Changu.jpg" alt="Iron Elephant coaster overview">
+              </button>
             </div>
+
             <div class="coaster-info">
               <div class="coaster-location">DM Gardens Asia · Thailand</div>
               <h3>Iron Elephant</h3>
@@ -948,8 +1156,11 @@
           <!-- Bengal -->
           <article class="coaster-card">
             <div class="coaster-gallery">
-              <img src="assets/Bengal.jpg" alt="Bengal coaster overview">
+              <button class="gallery-trigger" aria-label="View Bengal image 1">
+                <img src="assets/Bengal.jpg" alt="Bengal coaster overview">
+              </button>
             </div>
+
             <div class="coaster-info">
               <div class="coaster-location">DM Gardens Asia · India</div>
               <h3>Bengal</h3>
@@ -963,9 +1174,12 @@
           <!-- Secrets of the Arabian Temple -->
           <article class="coaster-card">
             <div class="coaster-gallery">
-              <img src="assets/SecretsOfTheArabianTemple.jpg"
-                   alt="Secrets of the Arabian Temple coaster">
+              <button class="gallery-trigger" aria-label="View Secrets of the Arabian Temple image 1">
+                <img src="assets/SecretsOfTheArabianTemple.jpg"
+                     alt="Secrets of the Arabian Temple coaster">
+              </button>
             </div>
+
             <div class="coaster-info">
               <div class="coaster-location">DM Gardens Asia · Middle East</div>
               <h3>Secrets of the Arabian Temple</h3>
@@ -977,14 +1191,15 @@
           </article>
 
           <!-- ADD NEW COASTERS HERE
-               Copy one coaster-card and change its images and text.
-               For multiple images, add more img elements inside coaster-gallery.
+               Copy an entire coaster-card.
+               Add one or more gallery-trigger buttons inside coaster-gallery.
+               Every image in the same card will automatically belong to its gallery.
           -->
 
         </div>
       </section>
 
-      <!-- Recreations -->
+      <!-- Digital recreations -->
       <section class="content-section" id="recreations">
         <div class="section-header">
           <div>
@@ -998,8 +1213,16 @@
 
         <div class="recreation-grid">
 
+          <!-- Tower of Terror -->
           <article class="recreation-card">
-            <img src="assets/tot2.jpg" alt="Tower of Terror recreation">
+            <div class="recreation-image">
+              <button class="gallery-trigger"
+                      aria-label="View Tower of Terror images">
+                <img src="assets/tot2.jpg"
+                     alt="Tower of Terror recreation">
+              </button>
+            </div>
+
             <div class="recreation-info">
               <h3>Tower of Terror</h3>
               <p>
@@ -1008,8 +1231,16 @@
             </div>
           </article>
 
+          <!-- Rock 'n' Roller Coaster -->
           <article class="recreation-card">
-            <img src="assets/RnR.jpg" alt="Rock 'n' Roller Coaster recreation">
+            <div class="recreation-image">
+              <button class="gallery-trigger"
+                      aria-label="View Rock 'n' Roller Coaster images">
+                <img src="assets/RnR.jpg"
+                     alt="Rock 'n' Roller Coaster recreation">
+              </button>
+            </div>
+
             <div class="recreation-info">
               <h3>Rock 'n' Roller Coaster</h3>
               <p>
@@ -1024,12 +1255,61 @@
     </div>
   </main>
 
+  <!-- Footer -->
   <footer>
     Dominic Saksa, Computer Engineering Student, Michigan State University
     <p>domsaksa5@gmail.com</p>
   </footer>
 
+  <!-- Image Gallery Lightbox -->
+  <div class="gallery-lightbox"
+       id="galleryLightbox"
+       role="dialog"
+       aria-modal="true"
+       aria-label="Project image gallery"
+       aria-hidden="true">
+
+    <button class="lightbox-close"
+            id="lightboxClose"
+            aria-label="Close gallery">
+      &times;
+    </button>
+
+    <div class="lightbox-content">
+
+      <button class="lightbox-arrow lightbox-prev"
+              id="lightboxPrev"
+              aria-label="Previous image">
+        &#8249;
+      </button>
+
+      <div class="lightbox-image-container">
+        <img class="lightbox-image"
+             id="lightboxImage"
+             src=""
+             alt="">
+      </div>
+
+      <button class="lightbox-arrow lightbox-next"
+              id="lightboxNext"
+              aria-label="Next image">
+        &#8250;
+      </button>
+
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+      <div class="lightbox-counter" id="lightboxCounter"></div>
+
+      <div class="lightbox-thumbnails"
+           id="lightboxThumbnails"
+           aria-label="Gallery thumbnails">
+      </div>
+
+    </div>
+  </div>
+
   <script>
+    /* Navigation dropdown */
+
     (function () {
       const btn = document.getElementById('navDropdownBtn');
       const menu = document.getElementById('navDropdownMenu');
@@ -1038,6 +1318,7 @@
 
       btn.addEventListener('click', function (event) {
         event.stopPropagation();
+
         const isOpen = menu.classList.toggle('show');
         btn.setAttribute('aria-expanded', isOpen);
       });
@@ -1055,6 +1336,244 @@
           btn.setAttribute('aria-expanded', 'false');
         });
       });
+
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') {
+          menu.classList.remove('show');
+          btn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    })();
+
+
+    /* Image Gallery Lightbox */
+
+    (function () {
+      const lightbox = document.getElementById('galleryLightbox');
+      const lightboxImage = document.getElementById('lightboxImage');
+      const lightboxCaption = document.getElementById('lightboxCaption');
+      const lightboxCounter = document.getElementById('lightboxCounter');
+      const thumbnails = document.getElementById('lightboxThumbnails');
+
+      const closeBtn = document.getElementById('lightboxClose');
+      const prevBtn = document.getElementById('lightboxPrev');
+      const nextBtn = document.getElementById('lightboxNext');
+
+      let images = [];
+      let currentIndex = 0;
+      let previousFocus = null;
+
+      /* Find images belonging to the clicked project or ride */
+
+      function getGalleryImages(trigger) {
+        const gallery = trigger.closest(
+          '.coaster-card, .featured-card, .recreation-card'
+        );
+
+        if (!gallery) return [];
+
+        return Array.from(
+          gallery.querySelectorAll('.gallery-trigger img')
+        ).map(function (img) {
+          return {
+            src: img.currentSrc || img.src,
+            alt: img.alt || '',
+            trigger: img.closest('.gallery-trigger')
+          };
+        });
+      }
+
+      /* Open gallery */
+
+      function openGallery(trigger) {
+        images = getGalleryImages(trigger);
+
+        if (!images.length) return;
+
+        currentIndex = images.findIndex(function (image) {
+          return image.trigger === trigger;
+        });
+
+        if (currentIndex < 0) currentIndex = 0;
+
+        previousFocus = trigger;
+
+        lightbox.classList.add('open');
+        lightbox.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('lightbox-open');
+
+        renderImage();
+
+        closeBtn.focus();
+      }
+
+      /* Display current image */
+
+      function renderImage() {
+        const image = images[currentIndex];
+
+        if (!image) return;
+
+        lightboxImage.src = image.src;
+        lightboxImage.alt = image.alt;
+
+        const card = image.trigger.closest(
+          '.coaster-card, .featured-card, .recreation-card'
+        );
+
+        const title = card?.querySelector('h3, .project-title');
+
+        lightboxCaption.textContent = title
+          ? title.textContent.trim()
+          : image.alt;
+
+        lightboxCounter.textContent =
+          `${currentIndex + 1} of ${images.length}`;
+
+        thumbnails.innerHTML = '';
+
+        images.forEach(function (item, index) {
+          const button = document.createElement('button');
+          const thumb = document.createElement('img');
+
+          button.type = 'button';
+
+          if (index === currentIndex) {
+            button.classList.add('active');
+            button.setAttribute('aria-current', 'true');
+          }
+
+          button.setAttribute(
+            'aria-label',
+            `View image ${index + 1}`
+          );
+
+          thumb.src = item.src;
+          thumb.alt = '';
+
+          button.appendChild(thumb);
+
+          button.addEventListener('click', function () {
+            currentIndex = index;
+            renderImage();
+          });
+
+          thumbnails.appendChild(button);
+        });
+
+        const multipleImages = images.length > 1;
+
+        prevBtn.style.display = multipleImages ? '' : 'none';
+        nextBtn.style.display = multipleImages ? '' : 'none';
+        thumbnails.style.display = multipleImages ? '' : 'none';
+      }
+
+      /* Navigate images */
+
+      function showNext() {
+        if (images.length < 2) return;
+
+        currentIndex = (currentIndex + 1) % images.length;
+        renderImage();
+      }
+
+      function showPrevious() {
+        if (images.length < 2) return;
+
+        currentIndex =
+          (currentIndex - 1 + images.length) % images.length;
+
+        renderImage();
+      }
+
+      /* Close gallery */
+
+      function closeGallery() {
+        if (!lightbox.classList.contains('open')) return;
+
+        lightbox.classList.remove('open');
+        lightbox.setAttribute('aria-hidden', 'true');
+
+        document.body.classList.remove('lightbox-open');
+
+        lightboxImage.src = '';
+        thumbnails.innerHTML = '';
+        images = [];
+
+        if (previousFocus) {
+          previousFocus.focus();
+          previousFocus = null;
+        }
+      }
+
+      /* Connect all project images */
+
+      document.querySelectorAll('.gallery-trigger').forEach(function (button) {
+        button.addEventListener('click', function () {
+          openGallery(button);
+        });
+      });
+
+      closeBtn.addEventListener('click', closeGallery);
+      nextBtn.addEventListener('click', showNext);
+      prevBtn.addEventListener('click', showPrevious);
+
+      /* Close when clicking the dark background */
+
+      lightbox.addEventListener('click', function (event) {
+        if (event.target === lightbox) {
+          closeGallery();
+        }
+      });
+
+      /* Keyboard navigation */
+
+      document.addEventListener('keydown', function (event) {
+        if (!lightbox.classList.contains('open')) return;
+
+        if (event.key === 'Escape') {
+          closeGallery();
+        }
+
+        if (event.key === 'ArrowRight') {
+          showNext();
+        }
+
+        if (event.key === 'ArrowLeft') {
+          showPrevious();
+        }
+      });
+
+      /* Basic focus containment while gallery is open */
+
+      lightbox.addEventListener('keydown', function (event) {
+        if (event.key !== 'Tab') return;
+
+        const focusable = Array.from(
+          lightbox.querySelectorAll(
+            'button:not([style*="display: none"])'
+          )
+        ).filter(function (element) {
+          return element.offsetParent !== null;
+        });
+
+        if (!focusable.length) return;
+
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (
+          !event.shiftKey &&
+          document.activeElement === last
+        ) {
+          event.preventDefault();
+          first.focus();
+        }
+      });
+
     })();
   </script>
 

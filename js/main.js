@@ -42,6 +42,9 @@ const mouse = new THREE.Vector2();
 const clickableObjects = [];
 const meshToModelMap = new Map();
 const loadedModels = new Map();
+const secretSprites = [];
+const secretLoads = new Set();
+const secretRaycaster = new THREE.Raycaster();
 
 let originalCameraPos = camera.position.clone();
 let originalControlsTarget = controls.target.clone();
@@ -88,6 +91,92 @@ const modelsToLoad = [
 modelsToLoad.forEach((model) => {
   loadModel(model.name, model.position, model.color, model.scale);
 });
+
+// Load the hand-made 3D collectibles only after their corresponding secret is found.
+// The assets contain embedded geometry data, so each GLTF is self-contained.
+function loadSecretModel(file, position, destination, labelText, targetSize = 3.8) {
+  const loader = new GLTFLoader();
+  loader.load(`./models/collectibles/${file}`, (gltf) => {
+    const holder = new THREE.Group();
+    const model = gltf.scene;
+    model.traverse((node) => {
+      if (node.isMesh) {
+        node.castShadow = true;
+        node.receiveShadow = true;
+
+        node.material = new THREE.MeshToonMaterial({
+          color: 0x8c5b11,
+        });
+      }
+    });
+
+    // Normalize the model's size and center its origin for a clean spin.
+    const bounds = new THREE.Box3().setFromObject(model);
+    const size = new THREE.Vector3();
+    const center = new THREE.Vector3();
+    bounds.getSize(size);
+    bounds.getCenter(center);
+    model.position.sub(center);
+    const maxDimension = Math.max(size.x, size.y, size.z) || 1;
+    model.scale.setScalar(targetSize / maxDimension);
+
+    // Orient the model upright before spinning.
+    model.rotation.x = Math.PI / 2;
+
+    holder.add(model);
+
+    holder.add(model);
+    holder.position.copy(position);
+    holder.userData.destination = destination;
+    holder.userData.label = labelText;
+    holder.userData.baseY = position.y;
+    holder.userData.floatOffset = Math.random() * Math.PI * 2;
+    holder.userData.spinSpeed = destination === 'arcade' ? 0.012 : 0.009;
+    scene.add(holder);
+    secretSprites.push(holder);
+  }, undefined, (error) => {
+    console.error(`Unable to load ${file}:`, error);
+  });
+}
+
+function createUnlockedSecretSprites() {
+  if (
+    localStorage.getItem('portfolioArcadeCoinFound') === 'true' &&
+    !secretSprites.some(item => item.userData.destination === 'arcade') &&
+    !secretLoads.has('arcade')
+  ) {
+      secretLoads.add('arcade');
+
+      loadSecretModel(
+          'coin.gltf',
+          new THREE.Vector3(6, 20, 15),
+          'arcade',
+          'Arcade'
+      );
+  }
+  if (
+      localStorage.getItem('portfolioFloppyFound') === 'true' &&
+      !secretSprites.some(item => item.userData.destination === 'terminal') &&
+      !secretLoads.has('terminal')
+  ) {
+      secretLoads.add('terminal');
+
+      loadSecretModel(
+          'floppydisk.gltf',
+          new THREE.Vector3(-19, 20, -5),
+          'terminal',
+          'Terminal'
+      );
+  }
+}
+
+function handleSecretSelection(object) {
+  let secret = object;
+  while (secret && !secret.userData.destination) secret = secret.parent;
+  if (!secret) return;
+  if (secret.userData.destination === 'arcade') window.location.href = 'https://www.ponggame.org/';
+  if (secret.userData.destination === 'terminal') window.location.href = 'terminal/index.html';
+}
 
 function loadModelInfoFromHTML() {
   const container = document.getElementById('modelData');
@@ -137,6 +226,7 @@ function loadModel(modelName, position = { x: 0, y: 0, z: 0 }, color = 0xff7755,
 
         scene.add(model);
         loadedModels.set(modelName, model);
+        createUnlockedSecretSprites();
       },
       undefined,
       (error) => {
@@ -253,6 +343,14 @@ function onMouseMove(event) {
   mouse.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
 
   raycaster.setFromCamera(mouse, camera);
+  const secretHits = raycaster.intersectObjects(secretSprites, true);
+  if (secretHits.length) {
+    let secret = secretHits[0].object;
+    while (secret && !secret.userData.destination) secret = secret.parent;
+    label.style.display = 'block'; label.textContent = secret?.userData.label || 'Secret';
+    label.style.left = `${event.clientX + 10}px`; label.style.top = `${event.clientY + 10}px`;
+    document.body.style.cursor = 'pointer'; return;
+  }
   const intersects = raycaster.intersectObjects(clickableObjects);
 
   if (intersects.length > 0) {
@@ -451,6 +549,8 @@ window.addEventListener('touchend', (event) => {
   mouse.y = -((touch.clientY - rect.top) / rect.height) * 2 + 1;
 
   raycaster.setFromCamera(mouse, camera);
+  const secretHits = raycaster.intersectObjects(secretSprites, true);
+  if (secretHits.length) { handleSecretSelection(secretHits[0].object); return; }
   const intersects = raycaster.intersectObjects(clickableObjects);
 
   if (intersects.length > 0) {
@@ -473,6 +573,8 @@ function onClick(event) {
   mouse.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
 
   raycaster.setFromCamera(mouse, camera);
+  const secretHits = raycaster.intersectObjects(secretSprites, true);
+  if (secretHits.length) { handleSecretSelection(secretHits[0].object); return; }
   const intersects = raycaster.intersectObjects(clickableObjects);
 
   if (intersects.length > 0) {
@@ -525,8 +627,402 @@ if (infoDesc) {
   infoDesc.addEventListener('scroll', updateActiveLink);
 }
 
+// A rare UFO fly-by. The existing Park island is lifted into its tractor beam,
+
+/* ================================================================
+   UFO ABDUCTION EASTER EGG
+   ================================================================ */
+
+const ufo = new THREE.Group();
+scene.add(ufo);
+ufo.visible = false;
+
+let ufoModelLoaded = false;
+
+const ufoLoader = new GLTFLoader();
+
+ufoLoader.load(
+  './models/UFO/UFO.gltf',
+  (gltf) => {
+    const model = gltf.scene;
+
+    model.traverse((node) => {
+      if (node.isMesh) {
+        node.castShadow = true;
+        node.receiveShadow = true;
+      }
+    });
+
+    model.scale.setScalar(1);
+
+    ufo.add(model);
+    ufoModelLoaded = true;
+
+    console.log('UFO model loaded successfully.');
+  },
+  undefined,
+  (error) => {
+    console.error('Unable to load UFO model:', error);
+  }
+);
+
+
+// ------------------------------------------------
+// TRACTOR BEAM
+// ------------------------------------------------
+
+const beamGeometry = new THREE.CylinderGeometry(
+  1.2,
+  7,
+  18,
+  24,
+  1,
+  true
+);
+
+const beamMaterial = new THREE.MeshBasicMaterial({
+  color: 0x8fffe2,
+  transparent: true,
+  opacity: 0.16,
+  side: THREE.DoubleSide,
+  depthWrite: false
+});
+
+const beam = new THREE.Mesh(beamGeometry, beamMaterial);
+
+beam.position.set(0, -10, 0);
+ufo.add(beam);
+
+
+// ------------------------------------------------
+// BEAM PULSING
+// ------------------------------------------------
+
+let beamPulseTween = null;
+
+function startBeamPulse() {
+  if (beamPulseTween) beamPulseTween.kill();
+
+  beamMaterial.opacity = 0.08;
+  beam.scale.set(0.85, 1, 0.85);
+
+  beamPulseTween = gsap.to(beamMaterial, {
+    opacity: 0.28,
+    duration: 0.8,
+    ease: "sine.inOut",
+    yoyo: true,
+    repeat: -1
+  });
+
+  gsap.to(beam.scale, {
+    x: 1.1,
+    z: 1.1,
+    duration: 0.8,
+    ease: "sine.inOut",
+    yoyo: true,
+    repeat: -1
+  });
+}
+
+function stopBeamPulse() {
+  if (beamPulseTween) {
+    beamPulseTween.kill();
+    beamPulseTween = null;
+  }
+
+  gsap.killTweensOf(beam.scale);
+
+  beamMaterial.opacity = 0.16;
+  beam.scale.set(1, 1, 1);
+}
+
+
+// ------------------------------------------------
+// ISLAND FADE SUPPORT
+// ------------------------------------------------
+
+// Clone the island's materials so we can independently
+// control their opacity without changing other models.
+
+function prepareIslandForFading(island) {
+  island.traverse((node) => {
+    if (!node.isMesh) return;
+
+    if (!node.userData.fadeMaterialsPrepared) {
+      if (Array.isArray(node.material)) {
+        node.material = node.material.map(material => material.clone());
+      } else {
+        node.material = node.material.clone();
+      }
+
+      node.userData.fadeMaterialsPrepared = true;
+    }
+
+    const materials = Array.isArray(node.material)
+      ? node.material
+      : [node.material];
+
+    materials.forEach(material => {
+      material.transparent = true;
+      material.depthWrite = true;
+    });
+  });
+}
+
+function setIslandOpacity(island, opacity) {
+  island.traverse((node) => {
+    if (!node.isMesh) return;
+
+    const materials = Array.isArray(node.material)
+      ? node.material
+      : [node.material];
+
+    materials.forEach(material => {
+      material.opacity = opacity;
+    });
+  });
+}
+
+function animateIslandOpacity(island, opacity, duration) {
+  island.traverse((node) => {
+    if (!node.isMesh) return;
+
+    const materials = Array.isArray(node.material)
+      ? node.material
+      : [node.material];
+
+    materials.forEach(material => {
+      gsap.to(material, {
+        opacity,
+        duration,
+        ease: "power1.inOut"
+      });
+    });
+  });
+}
+
+
+// ------------------------------------------------
+// ABDUCTION SEQUENCE
+// ------------------------------------------------
+
+let ufoBusy = false;
+
+function attemptUfoAbduction(manual = false) {
+
+  if (ufoBusy) return;
+
+  if (!manual && Math.random() > 0.09) return;
+
+  const island = loadedModels.get('Park');
+
+  // Wait until both models are available.
+  if (!island || !ufoModelLoaded) return;
+
+  ufoBusy = true;
+
+  prepareIslandForFading(island);
+  setIslandOpacity(island, 1);
+
+  const originalPosition = island.position.clone();
+  const originalScale = island.scale.clone();
+
+  // UFO arrival position.
+  const arrivalPosition = new THREE.Vector3(
+    originalPosition.x,
+    30,
+    originalPosition.z
+  );
+
+  // Keep the island directly underneath the UFO.
+  const islandOffset = new THREE.Vector3(
+    0,
+    originalPosition.y - arrivalPosition.y,
+    0
+  );
+
+  // UFO departure position.
+  const departurePosition = new THREE.Vector3(
+    220,
+    110,
+    originalPosition.z - 25
+  );
+
+  const islandDeparturePosition = departurePosition.clone()
+    .add(islandOffset);
+
+  // Reset initial positions.
+  ufo.position.set(-100, 55, originalPosition.z);
+  ufo.visible = true;
+
+  island.visible = true;
+
+  startBeamPulse();
+
+
+  // ------------------------------------------------
+  // GSAP ANIMATION TIMELINE
+  // ------------------------------------------------
+
+  const timeline = gsap.timeline({
+    onComplete: () => {
+
+      // UFO has disappeared.
+      stopBeamPulse();
+      ufo.visible = false;
+
+      // Restore the island to its original location.
+      island.position.copy(originalPosition);
+      island.scale.copy(originalScale);
+
+      // Make the island invisible before fading it back in.
+      setIslandOpacity(island, 0);
+      island.visible = true;
+
+      gsap.to(getIslandMaterials(island), {
+        opacity: 1,
+        duration: 2,
+        ease: "power2.out",
+        onComplete: () => {
+          setIslandOpacity(island, 1);
+          ufoBusy = false;
+        }
+      });
+    }
+  });
+
+
+  // 1. UFO enters the scene.
+  timeline.to(ufo.position, {
+    x: arrivalPosition.x,
+    y: arrivalPosition.y,
+    z: arrivalPosition.z,
+    duration: 4,
+    ease: "power1.inOut"
+  });
+
+
+  // 2. Brief pause above the island.
+  timeline.to({}, {
+    duration: 1.5
+  });
+
+
+  // 3. UFO flies away with the island.
+  // Both are animated together so the island stays
+  // directly underneath the tractor beam.
+
+  timeline.to(ufo.position, {
+    x: departurePosition.x,
+    y: departurePosition.y,
+    z: departurePosition.z,
+    duration: 8,
+    ease: "power1.in"
+  }, "<");
+
+
+  timeline.to(island.position, {
+    x: islandDeparturePosition.x,
+    y: islandDeparturePosition.y,
+    z: islandDeparturePosition.z,
+    duration: 8,
+    ease: "power1.in"
+  }, "<");
+
+
+  // 4. Island shrinks as it is carried away.
+  timeline.to(island.scale, {
+    x: originalScale.x * 0.15,
+    y: originalScale.y * 0.15,
+    z: originalScale.z * 0.15,
+    duration: 5,
+    ease: "power2.in"
+  }, "<");
+
+
+  // 5. Island fades away near the end of the flight.
+  timeline.to({}, {
+    duration: 6
+  }, "<");
+
+  timeline.call(() => {
+    animateIslandOpacity(island, 0, 2);
+  });
+
+  timeline.to({}, {
+    duration: 2
+  });
+}
+
+
+// ------------------------------------------------
+// HELPER: GET ISLAND MATERIALS
+// ------------------------------------------------
+
+function getIslandMaterials(island) {
+  const materials = [];
+
+  island.traverse((node) => {
+    if (!node.isMesh) return;
+
+    if (Array.isArray(node.material)) {
+      materials.push(...node.material);
+    } else {
+      materials.push(node.material);
+    }
+  });
+
+  return materials;
+}
+
+
+// ------------------------------------------------
+// SECRET KEYBOARD ACTIVATION
+// ------------------------------------------------
+
+let secretCode = "";
+
+const ufoSecretCode = "ufo";
+
+window.addEventListener("keydown", (event) => {
+
+  const target = event.target;
+
+  if (
+    target.tagName === "INPUT" ||
+    target.tagName === "TEXTAREA" ||
+    target.isContentEditable
+  ) {
+    return;
+  }
+
+  secretCode += event.key.toLowerCase();
+  secretCode = secretCode.slice(-ufoSecretCode.length);
+
+  if (secretCode === ufoSecretCode) {
+
+    secretCode = "";
+
+    console.log("Secret discovered: UFO encounter activated!");
+
+    attemptUfoAbduction(true);
+  }
+});
+
+
+// Automatic random encounters.
+setInterval(attemptUfoAbduction, 22000);
+
+
+
+const animationClock = new THREE.Clock();
 function animate() {
   requestAnimationFrame(animate);
+  const elapsed = animationClock.getElapsedTime();
+  secretSprites.forEach(secret => {
+    secret.rotation.y += secret.userData.spinSpeed || 0.01;
+    secret.position.y = secret.userData.baseY + Math.sin(elapsed * 2 + secret.userData.floatOffset) * 0.55;
+  });
   controls.update();
   renderer.render(scene, camera);
 }

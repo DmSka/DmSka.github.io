@@ -1,0 +1,981 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terminal</title>
+
+<style>
+:root {
+  --green: #55ff91;
+  --green-dim: #1b9b50;
+  --green-dark: #092d18;
+  --black: #030805;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 35px 20px;
+  overflow-x: hidden;
+  background: radial-gradient(ellipse at center,
+    #102719 0%, #080e0a 45%, #020403 100%);
+  color: var(--green);
+  font-family: "Courier New", monospace;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 10%;
+  background: radial-gradient(ellipse,
+    rgba(26,255,104,.09), transparent 65%);
+  filter: blur(55px);
+  pointer-events: none;
+}
+
+/* COMPUTER */
+
+.computer {
+  position: relative;
+  width: min(950px, 100%);
+  padding: 28px 30px 24px;
+  background: linear-gradient(145deg,
+    #252a25, #111712 35%, #080c09 75%, #20251f);
+  border: 2px solid #30382f;
+  border-radius: 15px;
+  box-shadow:
+    0 35px 80px #000,
+    0 0 55px rgba(48,255,105,.10),
+    inset 0 2px 5px #ffffff12,
+    inset 0 -8px 20px #000;
+  z-index: 1;
+}
+
+.monitor {
+  padding: 20px;
+  background: linear-gradient(145deg,
+    #050a07, #18221a, #060a07);
+  border: 3px solid #242e26;
+  border-radius: 12px;
+  box-shadow: inset 0 0 25px #000,
+    0 0 30px rgba(0,255,90,.10);
+}
+
+/* CRT SCREEN */
+
+.screen {
+  position: relative;
+  height: clamp(340px, 53vw, 510px);
+  max-height: 510px;
+  overflow: hidden;
+  padding: 30px;
+  border: 9px solid #080e0a;
+  border-radius: 22px;
+  background: radial-gradient(ellipse at center,
+    #103b24 0%, #071f13 70%, #020b06 100%);
+  box-shadow:
+    inset 0 0 35px #000,
+    inset 0 0 90px rgba(0,255,90,.12),
+    0 0 35px rgba(0,255,90,.24),
+    0 0 90px rgba(0,255,90,.08);
+  transform: perspective(900px) rotateX(1deg);
+}
+
+.screen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: repeating-linear-gradient(to bottom,
+    transparent 0px,
+    rgba(0,0,0,.12) 1px,
+    transparent 3px);
+}
+
+.screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  background: linear-gradient(115deg,
+    rgba(255,255,255,.035),
+    transparent 35%,
+    transparent 80%,
+    rgba(255,255,255,.015));
+}
+
+.screen-content {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #176b38 transparent;
+  color: #64ff9c;
+  text-shadow: 0 0 6px rgba(50,255,120,.7);
+  font-size: clamp(11px, 1.4vw, 15px);
+  line-height: 1.55;
+  animation: flicker 5s infinite;
+}
+
+.terminal-header {
+  margin-bottom: 25px;
+  color: #a0ffbd;
+}
+
+.terminal-block { margin-bottom: 22px; }
+
+.terminal-label {
+  display: block;
+  margin-bottom: 5px;
+  color: #38cf76;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.terminal-data {
+  padding-left: 12px;
+  color: #a0ffba;
+  border-left: 2px solid #267c45;
+  white-space: pre-wrap;
+}
+
+/* INPUT */
+
+.terminal-prompt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  color: var(--green);
+  white-space: nowrap;
+}
+
+.terminal-prompt input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #64ff9c;
+  font: inherit;
+  text-shadow: 0 0 6px rgba(50,255,120,.7);
+  caret-color: #64ff9c;
+}
+
+.output-line {
+  margin-bottom: 14px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.output-command {
+  color: #b8ffc9;
+  margin-bottom: 5px;
+}
+
+.output-response {
+  color: #85eaa5;
+  padding-left: 12px;
+  border-left: 2px solid #267c45;
+}
+
+/* QUIZ */
+
+.quiz-title {
+  color: #9affb6;
+  white-space: pre;
+  font-size: clamp(8px, 1.35vw, 14px);
+  line-height: 1.25;
+  margin-bottom: 18px;
+}
+
+.quiz-divider {
+  color: #38cf76;
+  margin: 12px 0;
+}
+
+.quiz-question {
+  color: #b1ffc5;
+  margin: 15px 0;
+}
+
+.quiz-options {
+  margin: 12px 0;
+  white-space: pre-wrap;
+  line-height: 1.8;
+}
+
+.quiz-input {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 15px;
+}
+
+.quiz-input input {
+  width: 55px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #38cf76;
+  outline: none;
+  color: var(--green);
+  font: inherit;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.quiz-result {
+  color: #a1ffb7;
+  white-space: pre-wrap;
+  margin-top: 20px;
+}
+
+.quiz-exit {
+  color: #38cf76;
+}
+
+/* BASE */
+
+.computer-base {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 8px 0;
+}
+
+.computer-brand {
+  color: #667168;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.power-button {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 3px solid #313b32;
+  border-radius: 8px;
+  background: linear-gradient(145deg,#fc0909,#fc0909);
+  color: #1f1f1f;
+  font-size: 23px;
+  cursor: pointer;
+  box-shadow: inset 0 2px 5px #000,
+    0 3px 6px #000,
+    0 0 12px rgba(0,255,90,.15);
+  transition: .2s;
+}
+
+.power-button:hover {
+  color: white;
+  box-shadow: 0 0 18px #fc0909;
+}
+
+.power-button:active { transform: translateY(2px); }
+
+.power-light {
+  width: 7px;
+  height: 7px;
+  margin-left: 9px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 10px var(--green);
+}
+
+.computer.off .screen {
+  background: #010302;
+  box-shadow: inset 0 0 35px #000;
+}
+
+.computer.off .screen-content { visibility: hidden; }
+
+.computer.off .power-light {
+  background: #343a34;
+  box-shadow: none;
+}
+
+.computer.off .screen::before,
+.computer.off .screen::after { display: none; }
+
+@keyframes flicker {
+  0%,97%,100% { opacity: 1; }
+  98% { opacity: .92; }
+  99% { opacity: .97; }
+}
+
+@media(max-width:600px) {
+  .computer { padding: 12px; }
+  .monitor { padding: 9px; }
+  .screen {
+    padding: 17px;
+    height: 430px;
+  }
+  .computer-brand { font-size: 9px; }
+}
+</style>
+</head>
+
+<body>
+
+<main class="computer" id="computer">
+
+  <section class="monitor">
+    <div class="screen" id="screen">
+
+      <div class="screen-content" id="screenContent">
+
+        <div class="terminal-header">
+DOMSAKSA SYSTEMS INTERFACE [VERSION 21]
+----------------------------------------
+        </div>
+
+        <div class="terminal-block">
+          <span class="terminal-label">System Status</span>
+          <div class="terminal-data">Operating System: DOM-OS
+Kernel Version: 1.15.05
+Memory Check: PASSED
+Hardware Diagnostics: COMPLETE
+Network Connection: ESTABLISHED</div>
+        </div>
+
+        <div class="terminal-block">
+          <span class="terminal-label">User Information</span>
+          <div class="terminal-data">USER: GUEST
+ACCESS LEVEL: RESTRICTED
+SESSION STATUS: ACTIVE
+LOCATION: UNKNOWN</div>
+        </div>
+
+        <div class="terminal-block">
+          <span class="terminal-label">System Message</span>
+          <div class="terminal-data">Welcome, guest.
+
+You have accessed an unauthorized
+system interface.
+
+Please proceed with caution.</div>
+        </div>
+
+        <div id="output"></div>
+
+        <div class="terminal-prompt" id="terminalPrompt">
+          <label for="commandInput">guest@domsaksa:~$</label>
+          <input id="commandInput" type="text"
+            autocomplete="off" spellcheck="false"
+            autofocus>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <footer class="computer-base">
+    <div class="computer-brand">
+      DOMSAKSA INDUSTRIES &nbsp; MODEL 2005
+    </div>
+
+    <button class="power-button" id="powerButton"
+      aria-label="Power off and return home"
+      title="Power off / Return home"></button>
+  </footer>
+
+</main>
+
+<script>
+/* ==========================================================
+   DOM-OS TERMINAL
+   ========================================================== */
+
+const computer = document.getElementById("computer");
+const powerButton = document.getElementById("powerButton");
+const screen = document.getElementById("screen");
+const screenContent = document.getElementById("screenContent");
+const output = document.getElementById("output");
+const prompt = document.getElementById("terminalPrompt");
+const commandInput = document.getElementById("commandInput");
+
+let commandHistory = [];
+let historyIndex = 0;
+let quizActive = false;
+let quizIndex = 0;
+let quizScore = 0;
+let quizAnswers = [];
+
+/* ==========================================================
+   RANDOM RESPONSES
+   ========================================================== */
+
+const fortunes = [
+  "A strange opportunity will present itself shortly.",
+  "Your future is looking suspiciously bright.",
+  "You will soon find something you weren't looking for.",
+  "Do not trust people that use Internet Explorer.",
+  "The future is uncertain.",
+  "Something is watching."
+];
+
+const jokes = [
+  "Why do programmers prefer dark mode?\nBecause light attracts bugs.",
+  "Why did the computer get cold?\nIt left its Windows open.",
+  "Why was the JavaScript developer sad?\nBecause they didn't know how to null their feelings.",
+  "There are 10 types of people in the world.\nThose who understand binary and those who don't.",
+  "What is a computer's favorite snack?\nMicrochips.",
+  "Why did the computer go to therapy?\nIt had too many unresolved issues.",
+  "I would tell you a UDP joke...\nBut you might not get it."
+];
+
+const greetings = [
+  "Hello",
+  "Hey there",
+  "Greetings",
+  "Salutations",
+  "Hi",
+  "Howdy",
+  "Ahoy",
+  "Yo",
+  "Welcome",
+  "Good day"
+];
+
+/* ==========================================================
+   OUTPUT HELPERS
+   ========================================================== */
+
+function addOutput(command, response) {
+  const block = document.createElement("div");
+  block.className = "output-line";
+
+  const commandLine = document.createElement("div");
+  commandLine.className = "output-command";
+  commandLine.textContent = `guest@domsaksa:~$ ${command}`;
+
+  const responseLine = document.createElement("div");
+  responseLine.className = "output-response";
+  responseLine.textContent = response;
+
+  block.append(commandLine, responseLine);
+  output.appendChild(block);
+
+  scrollToBottom();
+}
+
+function scrollToBottom() {
+  screenContent.scrollTop = screenContent.scrollHeight;
+}
+
+function randomItem(array) {
+  return array[Math.floor(Math.random() * array.length)];
+}
+
+function resetPromptFocus() {
+  commandInput.focus();
+}
+
+/* ==========================================================
+   HELP COMMAND
+   ========================================================== */
+
+function showHelp() {
+  addOutput("help",
+`AVAILABLE COMMANDS
+--------------------------------
+help       Display available commands
+hello      Say hello to the computer
+fortune    Generate a random fortune
+joke       Request a computer joke
+date       Display system date
+quiz.exe   Launch the Dom quiz
+clear      Clear the screen
+exit       Shut down the computer
+
+--------------------------------
+`);
+}
+
+/* ==========================================================
+   COMMAND PROCESSING
+   ========================================================== */
+
+function executeCommand(rawCommand) {
+  const command = rawCommand.trim().toLowerCase();
+
+  if (!command) return;
+
+  if (command === "clear") {
+    output.innerHTML = "";
+    return;
+  }
+
+  if (command === "help") {
+    showHelp();
+    return;
+  }
+
+  if (command === "hello") {
+    addOutput(command, randomItem(greetings));
+    return;
+  }
+
+  if (command === "fortune") {
+    addOutput(command, randomItem(fortunes));
+    return;
+  }
+
+  if (command === "joke") {
+    addOutput(command, randomItem(jokes));
+    return;
+  }
+
+  if (command === "date") {
+    addOutput(command, new Date().toString());
+    return;
+  }
+
+  if (command === "quiz.exe") {
+    startQuiz();
+    return;
+  }
+
+  if (command === "exit") {
+    powerOff();
+    return;
+  }
+
+  addOutput(command,
+    `ERROR: COMMAND NOT RECOGNIZED.
+Try typing 'help'.`);
+}
+
+/* ==========================================================
+   QUIZ DATA
+   ==========================================================
+
+   ADD YOUR QUESTIONS HERE.
+
+   Each question needs:
+   - question: the displayed question
+   - options: four possible answers
+   - answer: the correct option (A, B, C, or D)
+   - solution: explanation shown after answering
+
+   ========================================================== */
+
+const quizQuestions = [
+
+  {
+    question: "What University did Dom go to?",
+    options: [
+      "Ohio State University",
+      "Michigan State University",
+      "Iowa State University",
+      "Oregon State University"
+    ],
+    answer: "B",
+    solution: "Dom attended Michigan State University, where he pursued his studies in Computer Engineering."
+  },
+
+  {
+    question: "What is Dom's favorite roller coaster?",
+    options: [
+      "Velocicoaster",
+      "Maverick",
+      "Stardust Racers",
+      "Steel Vengeance"
+    ],
+    answer: "A",
+    solution: "Dom's favorite roller coaster is Velocicoaster."
+  },
+
+  {
+    question: "What is Dom's favorite food?",
+    options: [
+      "Pizza",
+      "Burgers",
+      "Sushi",
+      "Tacos"
+    ],
+    answer: "C",
+    solution: "Dom's favorite food is Sushi."
+  },
+  {
+    question: "What is Dom's favorite movie?",
+    options: [
+      "Star Wars",
+      "The Hunt for Red October",
+      "Cars",
+      "Truman Show"
+    ],
+    answer: "D",
+    solution: "Dom's favorite movie is The Truman Show."
+  },
+  {
+    question: "Why did Dom choose Computer Engineering as his major?",
+    options: [
+      "He has a passion for technology and enjoys working with both hardware and software.",
+      "It was the only major available at his university.",
+      "His friends picked that major.",
+      "It had the best job placement rates."
+    ],
+    answer: "A",
+    solution: "Dom chose Computer Engineering because he has a passion for technology and enjoys working with both hardware and software."
+  }
+
+];
+
+/* ==========================================================
+   QUIZ DISPLAY
+   ========================================================== */
+
+function startQuiz() {
+  if (quizQuestions.length === 0) {
+    addOutput("quiz.exe", "ERROR: NO QUESTIONS FOUND.");
+    return;
+  }
+
+  quizActive = true;
+  quizIndex = 0;
+  quizScore = 0;
+  quizAnswers = [];
+
+  output.innerHTML = "";
+
+  showQuizIntro();
+}
+
+function showQuizIntro() {
+  output.innerHTML = "";
+
+  const intro = document.createElement("div");
+  intro.className = "quiz-title";
+
+  intro.textContent =
+`  ____   ___  __  __
+ |  _ \\ / _ \\|  \\/  |
+ | | | | | | | |\\/| |
+ | |_| | |_| | |  | |
+ |____/ \\___/|_|  |_|
+
+  D O M   Q U I Z
+  =========================
+  DOMSAKSA SYSTEMS INTERFACE
+
+  WELCOME, GUEST.
+
+  You have been selected to
+  participate in a highly
+  unnecessary knowledge test.
+
+  QUESTIONS: ${quizQuestions.length}
+  FORMAT: MULTIPLE CHOICE
+
+  =========================
+  TYPE START TO BEGIN
+  TYPE EXIT TO ABORT`;
+
+  output.appendChild(intro);
+
+  prompt.querySelector("label").textContent = "quiz.exe >";
+  commandInput.value = "";
+  resetPromptFocus();
+  scrollToBottom();
+
+  quizStage = "intro";
+}
+
+let quizStage = "intro";
+
+/* ==========================================================
+   DISPLAY QUESTION
+   ========================================================== */
+
+function showQuestion() {
+  output.innerHTML = "";
+
+  if (quizIndex >= quizQuestions.length) {
+    showQuizResults();
+    return;
+  }
+
+  const q = quizQuestions[quizIndex];
+
+  const questionDisplay = document.createElement("div");
+  questionDisplay.className = "quiz-title";
+
+  questionDisplay.textContent =
+`  ================================
+       D O M   Q U I Z
+  ================================
+
+  QUESTION ${quizIndex + 1} / ${quizQuestions.length}
+
+  ${q.question}
+
+  --------------------------------
+  ${q.options.map((option, i) =>
+    `${String.fromCharCode(65 + i)}) ${option}`
+  ).join("\n\n")}
+
+  --------------------------------
+  ENTER A, B, C, OR D`;
+
+  output.appendChild(questionDisplay);
+
+  prompt.querySelector("label").textContent = "ANSWER >";
+  commandInput.value = "";
+  resetPromptFocus();
+  scrollToBottom();
+
+  quizStage = "question";
+}
+
+/* ==========================================================
+   ANSWER PROCESSING
+   ========================================================== */
+
+function submitQuizAnswer(value) {
+  const answer = value.trim().toUpperCase();
+
+  if (!["A", "B", "C", "D"].includes(answer)) {
+    showQuizFeedback("Invalid answer. Enter A, B, C, or D.");
+    return;
+  }
+
+  const q = quizQuestions[quizIndex];
+  const correct = answer === q.answer;
+
+  if (correct) quizScore++;
+
+  quizAnswers.push({
+    question: q.question,
+    selected: answer,
+    correct: q.answer,
+    wasCorrect: correct
+  });
+
+  const feedback = document.createElement("div");
+  feedback.className = "quiz-result";
+
+  feedback.textContent =
+`${correct ? ">> CORRECT!" : ">> INCORRECT."}
+
+CORRECT ANSWER: ${q.answer}
+
+EXPLANATION:
+${q.solution}
+
+--------------------------------
+TYPE ENTER FOR NEXT QUESTION`;
+
+  output.appendChild(feedback);
+
+  quizStage = "feedback";
+  scrollToBottom();
+}
+
+function showQuizFeedback(message) {
+  const feedback = document.createElement("div");
+  feedback.className = "quiz-result";
+  feedback.textContent = message;
+  output.appendChild(feedback);
+  scrollToBottom();
+}
+
+/* ==========================================================
+   QUIZ RESULTS
+   ========================================================== */
+
+function showQuizResults() {
+  output.innerHTML = "";
+
+  const percentage = Math.round(
+    (quizScore / quizQuestions.length) * 100
+  );
+
+  let rank;
+
+  if (percentage === 100) {
+    rank = "ABSOLUTE LEGEND";
+  } else if (percentage >= 70) {
+    rank = "RESPECTABLE HUMAN";
+  } else if (percentage >= 40) {
+    rank = "QUESTIONABLE KNOWLEDGE";
+  } else {
+    rank = "PLEASE TRY AGAIN";
+  }
+
+  const result = document.createElement("div");
+  result.className = "quiz-title";
+
+  result.textContent =
+`  ================================
+       QUIZ COMPLETED
+  ================================
+
+       .--------.
+       |  DONE  |
+       '--------'
+
+  FINAL SCORE:
+
+       ${quizScore} / ${quizQuestions.length}
+
+       ${percentage}%
+
+  RANK:
+  ${rank}
+
+  ================================
+  THANK YOU FOR PARTICIPATING.
+  ================================
+
+  TYPE AGAIN TO RETRY
+  TYPE EXIT TO RETURN TO TERMINAL`;
+
+  output.appendChild(result);
+
+  quizStage = "results";
+  prompt.querySelector("label").textContent = "quiz.exe >";
+  commandInput.value = "";
+  resetPromptFocus();
+  scrollToBottom();
+}
+
+/* ==========================================================
+   QUIZ INPUT STATE MACHINE
+   ========================================================== */
+
+function handleQuizInput(value) {
+  const input = value.trim();
+
+  if (input.toLowerCase() === "exit") {
+    quizActive = false;
+    quizStage = "intro";
+    prompt.querySelector("label").textContent =
+      "guest@domsaksa:~$";
+    output.innerHTML = "";
+    addOutput("quiz.exe", "Quiz terminated. Returning to terminal.");
+    return;
+  }
+
+  if (quizStage === "intro") {
+    if (input.toLowerCase() === "start") {
+      showQuestion();
+    } else {
+      showQuizFeedback("TYPE START TO BEGIN.");
+    }
+    return;
+  }
+
+  if (quizStage === "question") {
+    submitQuizAnswer(input);
+    return;
+  }
+
+  if (quizStage === "feedback") {
+    quizIndex++;
+    showQuestion();
+    return;
+  }
+
+  if (quizStage === "results") {
+    if (input.toLowerCase() === "again") {
+      startQuiz();
+    } else {
+      showQuizFeedback("TYPE AGAIN OR EXIT.");
+    }
+  }
+}
+
+/* ==========================================================
+   KEYBOARD INPUT
+   ========================================================== */
+
+commandInput.addEventListener("keydown", (event) => {
+
+  if (event.key === "ArrowUp") {
+    event.preventDefault();
+
+    if (!quizActive && commandHistory.length) {
+      historyIndex = Math.max(0, historyIndex - 1);
+      commandInput.value = commandHistory[historyIndex] || "";
+    }
+    return;
+  }
+
+  if (event.key === "ArrowDown") {
+    event.preventDefault();
+
+    if (!quizActive) {
+      historyIndex = Math.min(
+        commandHistory.length,
+        historyIndex + 1
+      );
+      commandInput.value = commandHistory[historyIndex] || "";
+    }
+    return;
+  }
+
+  if (event.key !== "Enter") return;
+
+  const value = commandInput.value.trim();
+  if (!value) return;
+
+  commandInput.value = "";
+
+  if (quizActive) {
+    handleQuizInput(value);
+    return;
+  }
+
+  commandHistory.push(value);
+  historyIndex = commandHistory.length;
+
+  executeCommand(value);
+  resetPromptFocus();
+  scrollToBottom();
+});
+
+/* ==========================================================
+   SCREEN FOCUS
+   ========================================================== */
+
+screen.addEventListener("click", () => {
+  commandInput.focus();
+});
+
+/* ==========================================================
+   POWER
+   ========================================================== */
+
+function powerOff() {
+  computer.classList.add("off");
+
+  setTimeout(() => {
+    window.location.href = "../index.html";
+  }, 450);
+}
+
+powerButton.addEventListener("click", powerOff);
+
+/* INITIAL FOCUS */
+
+window.addEventListener("load", () => {
+  commandInput.focus();
+});
+
+</script>
+
+</body>
+</html>

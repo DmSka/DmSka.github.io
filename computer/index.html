@@ -45,6 +45,12 @@
       color: inherit;
     }
 
+    .secret-collectible{position:absolute;right:5%;bottom:32px;border:0;background:transparent;color:#34445b;font-size:24px;opacity:.14;cursor:pointer;transition:opacity .2s,transform .2s;z-index:2}
+    .secret-collectible:hover,.secret-collectible:focus-visible{opacity:1;transform:rotate(-12deg) scale(1.2);outline:2px dashed currentColor;border-radius:7px}
+    .secret-collectible.collected{opacity:.55}
+    #collectibleStatus{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:200;padding:10px 16px;border-radius:10px;background:#102033;color:white;box-shadow:0 5px 20px #0003;font-size:.9rem;pointer-events:none}
+    #collectibleStatus:empty{display:none}
+
     /* Navigation */
 
     .topbar {
@@ -989,11 +995,14 @@
     </div>
   </main>
 
-  <footer>
+  <footer style="position:relative">
+    <button class="secret-collectible" data-collectible="disk" type="button" title="Something old is hiding here" aria-label="Hidden floppy disk">💾</button>
     Dominic Saksa, Computer Engineering Student, Michigan State University
     <p>domsaksa5@gmail.com</p>
   </footer>
 
+  <div id="collectibleStatus" role="status" aria-live="polite"></div>
+  <script src="../js/collectibles.js"></script>
   <script>
     (function () {
       const btn = document.getElementById('navDropdownBtn');

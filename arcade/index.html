@@ -32,6 +32,11 @@
       width:100%;max-width:1920px;margin:0 auto;padding:12px 24px;
     }
 
+    footer {
+      position: relative;
+      min-height: 80px;
+    }
+
     .brand{color:#0f1724;font-weight:700;font-size:1.1rem;display:flex;align-items:center;gap:12px}
     .brand .initial{background:var(--accent);color:white;padding:8px;border-radius:8px}
 
@@ -301,6 +306,12 @@
     @media (max-width:1100px){.navlinks .nav-plain{display:none}}
     @media (max-width:768px){.topbar{padding:10px 14px}.brand{font-size:0.95rem}.brand .initial{padding:6px;font-size:0.85rem}.navlinks{gap:10px}.navlinks a{font-size:13px;padding:6px 8px}.nav-dropdown-btn{padding:6px 12px;font-size:13px}.nav-dropdown-menu{min-width:180px;right:0}}
 
+    .secret-collectible{position:absolute;right:5%;bottom:32px;border:0;background:transparent;color:#34445b;font-size:24px;opacity:.14;cursor:pointer;transition:opacity .2s,transform .2s;z-index:2}
+    .secret-collectible:hover,.secret-collectible:focus-visible{opacity:1;transform:rotate(-12deg) scale(1.2);outline:2px dashed currentColor;border-radius:7px}
+    .secret-collectible.collected{opacity:.55}
+    #collectibleStatus{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:200;padding:10px 16px;border-radius:10px;background:#102033;color:white;box-shadow:0 5px 20px #0003;font-size:.9rem;pointer-events:none}
+    #collectibleStatus:empty{display:none}
+
   </style>
 </head>
 <body>
@@ -442,12 +453,19 @@
     </section>
   </main>
 
+  <div id="collectibleStatus" role="status" aria-live="polite"></div>
   <footer style="text-align:center;padding:28px 12px;color:var(--muted);font-size:0.95rem">
     Dominic Saksa, Computer Engineering Student, Michigan State University
+      <button class="secret-collectible"
+    data-collectible="coin"
+    type="button"
+    title="A little something is tucked away"
+    aria-label="Hidden arcade coin">⛃</button>
     <br>
         <p style="font-size: 14px;">domsaksa5@gmail.com</p>
   </footer>
 
+<script src="../js/collectibles.js"></script>
 <script>
 (function(){var btn=document.getElementById('navDropdownBtn');var menu=document.getElementById('navDropdownMenu');if(!btn||!menu)return;btn.addEventListener('click',function(e){e.stopPropagation();var isOpen=menu.classList.toggle('show');btn.setAttribute('aria-expanded',isOpen)});document.addEventListener('click',function(e){if(!menu.contains(e.target)&&e.target!==btn){menu.classList.remove('show');btn.setAttribute('aria-expanded','false')}});menu.querySelectorAll('a').forEach(function(link){link.addEventListener('click',function(){menu.classList.remove('show');btn.setAttribute('aria-expanded','false')})})})();
 </script>

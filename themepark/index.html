@@ -553,6 +553,34 @@
       text-transform: uppercase;
     }
 
+
+    /* Coaster video */
+
+    .coaster-video {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: #080b10;
+    }
+
+    .coaster-video iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .coaster-video-label {
+      padding: 9px 15px;
+      color: var(--muted);
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+      font-size: .75rem;
+      font-weight: 600;
+    }
+
+
     /* Digital recreations */
 
     .recreation-grid {
@@ -1134,6 +1162,20 @@
               </button>
             </div>
 
+            <div class="coaster-video">
+              <iframe
+                src="https://www.youtube.com/embed/YVa68bqer7g"
+                title="Cyberhawk Roller Coaster POV"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen
+                loading="lazy">
+              </iframe>
+            </div>
+            <div class="coaster-video-label">
+              <span>Ride POV</span>
+            </div>
+
+
             <div class="coaster-info">
               <div class="coaster-location">Ride Concept</div>
               <h3>Cyberhawk</h3>
@@ -1163,6 +1205,19 @@
               <button class="gallery-trigger" aria-label="View Extinction image 4">
                 <img src="assets/extinction4.jpg" alt="Extinction coaster Dinosaur">
               </button>
+            </div>
+
+            <div class="coaster-video">
+              <iframe
+                src="https://www.youtube.com/embed/KDnJD-uI8HA"
+                title="Extinction Roller Coaster POV"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen
+                loading="lazy">
+              </iframe>
+            </div>
+            <div class="coaster-video-label">
+              <span>Ride POV</span>
             </div>
 
             <div class="coaster-info">
